@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stars Solution: peta, aplikasi, dan alat siap pakai</title>
-<meta name="description" content="Stars Solution: siteplan perumahan interaktif, undangan digital, kalkulator SPK, WebGIS desa, kasir POS, dan aplikasi lainnya. Coba demonya gratis, pesan kalau cocok.">
+<meta name="description" content="Stars Solution: website agen properti, undangan digital, kalkulator SPK, WebGIS desa, kasir POS, dan aplikasi lainnya. Coba demonya gratis, pesan kalau cocok.">
 <meta name="theme-color" content="#17191E">
 <meta name="robots" content="noindex, nofollow"><!-- hapus baris ini saat siap diluncurkan -->
 <meta property="og:title" content="Stars Solution: coba dulu, pesan kalau cocok">
@@ -52,6 +52,7 @@ header b i::after{content:"";position:absolute;inset:5px;background:var(--bg);cl
 .pk li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--pa);transform:translateY(-1px)}
 .pk .b{justify-content:center;background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .pk.top .b{background:var(--pa);color:var(--pat);box-shadow:none}
+.dh{margin-top:18px;background:var(--pc);border-radius:18px;padding:6px 22px}.dh summary{cursor:pointer;font-weight:800;padding:14px 0}.dh table{width:100%;border-collapse:collapse;font-size:14.5px}.dh th,.dh td{text-align:left;padding:9px 8px;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}.dh th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;opacity:.6}.dh p{font-size:13px;opacity:.65;margin:10px 0 14px}
 .pk .tag{align-self:flex-start;font-size:12px;font-weight:800;background:var(--pa);color:var(--pat);padding:4px 10px;border-radius:6px}
 .blk{margin-top:120px}
 /* Ruang coba: gulir ke bawah = galeri bergeser ke samping sampai habis */
@@ -76,6 +77,7 @@ header b i::after{content:"";position:absolute;inset:5px;background:var(--bg);cl
 .kr .tg{display:flex;gap:8px;align-items:center;font-size:13px;opacity:.9}
 .kr .st{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--kc) 26%,transparent)}
 .kr h3{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.15}.kr p{font-size:14.5px;opacity:.72;flex:1;margin:0}
+.kr .kh{font-size:13px;opacity:.85}.kr .kh b{font-size:17px;color:var(--kc)}.kr .kh small{opacity:.7}
 .kr .bt{display:flex;gap:8px;margin-top:6px}.kr .bt button{min-height:42px;padding:0 16px;font-size:14px;border-radius:10px}
 .kr .bt button:first-child{background:var(--kc);color:#14161A}.kr .bt button:last-child{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 45%,transparent)}
 .kr-end{justify-content:center;align-items:flex-start;padding:32px;gap:14px;background:transparent;border:2px dashed color-mix(in srgb,var(--pi) 22%,transparent)}
@@ -188,15 +190,16 @@ section>div{justify-content:flex-end;padding-bottom:92px;max-width:none;gap:10px
       <div class="hs-info"><p>Setiap demo memakai data contoh, jadi aman diutak-atik. Terus gulir untuk melihat semuanya.</p><div class="hs-prog"><span id="hsNo">01</span><i><b id="hsBar"></b></i><span id="hsAll">08</span></div></div></div>
     <div class="hs-track" id="semua"></div>
   </div></div>
-  <div id="harga" class="kep blk"><div><span class="lbl">Harga</span><h2>Pilih paket yang pas</h2></div><p>Harga di bawah adalah harga mulai. Harga akhir menyesuaikan karya dan banyaknya data.</p></div>
+  <div id="harga" class="kep blk"><div><span class="lbl">Harga</span><h2>Pilih paket yang pas</h2></div><p>Harga perkenalan untuk klien pertama. Paket di atas Rp500 ribu bisa dicicil 2 sampai 3 kali.</p></div>
   <div class="paket">
     <div class="pk"><h3>Template</h3><div class="hg">Rp 35rb<small> +</small></div><p class="d">Untuk yang bisa memasang sendiri.</p>
       <ul><li>File dan kode siap pakai</li><li>Panduan pemasangan langkah demi langkah</li><li>Pembaruan gratis 3 bulan</li></ul><a class="b" href="#pesan" data-paket="Template">Beli template</a></div>
-    <div class="pk top"><span class="tag">Paling diminati</span><h3>Custom</h3><div class="hg">Rp 150rb<small> +</small></div><p class="d">Dibuatkan dengan data dan gayamu.</p>
+    <div class="pk top"><span class="tag">Paling diminati</span><h3>Custom</h3><div class="hg">Rp 50rb<small> +</small></div><p class="d">Dibuatkan dengan data dan gayamu.</p>
       <ul><li>Data, logo, dan warna milikmu</li><li>Dipasang online sampai jadi</li><li>Revisi gratis dua kali</li><li>Selesai 3 sampai 14 hari</li></ul><a class="b" href="#pesan" data-paket="Custom">Pesan custom</a></div>
-    <div class="pk"><h3>Custom + Rawat</h3><div class="hg">Rp 50rb<small> /bulan</small></div><p class="d">Tenang, ada yang mengurus.</p>
+    <div class="pk"><h3>Custom + Rawat</h3><div class="hg">Rp 20rb<small> /bulan</small></div><p class="d">Tenang, ada yang mengurus.</p>
       <ul><li>Semua isi paket Custom</li><li>Hosting dan domain diurus</li><li>Ubah data kapan saja</li><li>Bantuan lewat WhatsApp</li></ul><a class="b" href="#pesan" data-paket="Custom + Rawat">Tanya dulu</a></div>
   </div>
+  <details class="dh"><summary>Lihat daftar harga lengkap per karya</summary><table><tr><th>Karya</th><th>Harga</th><th>Rawat</th></tr><tr><td>Kalkulator SPK AHP–VIKOR</td><td>Template Rp35rb · Custom Rp100–150rb</td><td>–</td></tr><tr><td>Undangan + buku amplop</td><td>Rp50rb, langsung pesan</td><td>–</td></tr><tr><td>Menu digital QR</td><td>Template Rp75rb · Custom Rp200–300rb</td><td>Rp30rb/bln</td></tr><tr><td>Kasir (POS) Dasar, untuk toko</td><td>Rp350rb</td><td>Rp50rb/bln</td></tr><tr><td>POS + Menu QR, pesanan meja masuk kasir</td><td>Rp650rb</td><td>Rp50rb/bln</td></tr><tr><td>POS Lengkap, stok bahan per resep</td><td>Rp1,3jt</td><td>Rp50rb/bln</td></tr><tr><td>Aplikasi RT</td><td>Rp50rb</td><td>Rp20rb/bln</td></tr><tr><td>Website agen properti (Mode Live)</td><td>Rp350rb</td><td>Rp30rb/bln</td></tr><tr><td>+ Siteplan perumahan interaktif</td><td>Rp750rb</td><td>–</td></tr><tr><td>WebGIS profil desa</td><td>Gratis</td><td>–</td></tr><tr><td>Aplikasi pribadi seperti Memoria</td><td>Tanya dulu</td><td>–</td></tr></table><p>Rawat itu opsional: hosting, domain, ubah data, dan bantuan lewat WhatsApp.</p></details>
 
   <div id="cara" class="blk">
     <div class="kep"><div><span class="lbl">Cara pesan</span><h2>Empat langkah, semua lewat WhatsApp</h2></div></div>
@@ -230,16 +233,16 @@ section>div{justify-content:flex-end;padding-bottom:92px;max-width:none;gap:10px
 /* Data karya. Ubah teks dan harga di sini. */
 /* KARYA = tampil di cerita 3D (4 buah, urutannya ikut model 3D). demo = link demo; kosong = "sedang disiapkan". */
 const KARYA=[
- {n:'Siteplan perumahan',w:'siteplan',k:'Peta',kc:'#46AE72',p:'Pembeli melihat sendiri kavling mana yang masih kosong. Hijau tersedia, kuning dipesan, merah terjual.',f:['Status kavling langsung','Foto tiap tipe rumah','Dibagikan lewat link'],h:'Rp 2 juta',demo:'demo/siteplan/'},
- {n:'Undangan dan buku amplop',w:'undangan',k:'Acara',kc:'#DB4F6D',p:'Undangan online, buku tamu dengan kode QR, dan rekap amplop yang terhitung otomatis.',f:['Buku tamu QR','Rekap amplop otomatis','Pengingat balas hajat'],h:'Rp 150 ribu',demo:'demo/undangan/?to=Tamu+Istimewa'},
+ {n:'Website agen properti',w:'siteplan',k:'Properti',kc:'#46AE72',p:'Jualan lewat live? Setiap penonton yang tertarik tercatat otomatis: rumah incarannya, kemampuan cicilannya, sampai jadwal survei.',f:['Mode Live dengan kode rumah','Daftar calon pembeli otomatis','Laporan minat per rumah'],h:'Rp 350 ribu',demo:'demo/agen-properti/'},
+ {n:'Undangan dan buku amplop',w:'undangan',k:'Acara',kc:'#DB4F6D',p:'Undangan online, buku tamu dengan kode QR, dan rekap amplop yang terhitung otomatis.',f:['Buku tamu QR','Rekap amplop otomatis','Pengingat balas hajat'],h:'Rp 50 ribu',demo:'demo/undangan/?to=Tamu+Istimewa'},
  {n:'Kalkulator SPK AHP⁠–⁠VIKOR',w:'peringkat',k:'Alat hitung',kc:'#8F7BEF',p:'Hitung bobot, uji konsistensi, sampai peringkat akhir. Langkah hitungnya ikut ditampilkan.',f:['Uji konsistensi','Langkah hitung lengkap','Cocok untuk skripsi'],h:'Rp 35 ribu',demo:'demo/spk/'},
  {n:'WebGIS profil desa',w:'desa',k:'Peta',kc:'#3F95C7',p:'Aset, UMKM, wisata, dan fasilitas desa dalam satu peta. Gratis, sebagai bukti kualitas karya.',f:['Aset & fasilitas','UMKM & wisata','Analisis lokasi SPK'],h:'Gratis',gratis:true,demo:'demo/webgis-desa/'}];
 /* LAIN = karya lain, tampil di "Ruang coba" bagian bawah */
 const LAIN=[
- {n:'Kasir (POS) toko',ic:'🧾',kc:'#E2622F',k:'Usaha',p:'Catat penjualan, stok barang, dan laporan harian untuk warung atau toko.',st:'Sudah jadi',demo:'demo/pos/'},
- {n:'Memoria',ic:'✨',kc:'#9B7BEF',k:'Aplikasi pribadi',p:'Asisten harian dengan avatar 3D: pengingat, jadwal salat, catatan kenangan, dan tabungan bersama.',st:'Sudah jadi',demo:'demo/memoria/'},
- {n:'Menu digital QR',ic:'📱',kc:'#F2C14E',k:'Usaha',p:'Menu online untuk warung dan kafe: pembeli scan QR di meja, lihat menu dan harga, lalu pesan lewat WhatsApp.',st:'Bisa dicoba',demo:'demo/menu-qr/'},
- {n:'Aplikasi RT',ic:'🏘️',kc:'#46AE72',k:'Warga',p:'Kas RT yang transparan, data dan surat warga, serta kegiatan dan panitia karang taruna.',st:'Bisa dicoba',demo:'demo/aplikasi-rt/'}];
+ {n:'Kasir (POS) toko',ic:'🧾',kc:'#E2622F',k:'Usaha',p:'Kasir, stok, dan laporan untuk toko. Bisa digabung menu QR, sampai stok bahan per resep untuk warkop dan resto.',st:'Sudah jadi',h:'Rp 350 ribu',demo:'demo/pos/'},
+ {n:'Memoria',ic:'✨',kc:'#9B7BEF',k:'Aplikasi pribadi',p:'Asisten harian dengan avatar 3D: pengingat, jadwal salat, catatan kenangan, dan tabungan bersama.',st:'Contoh karya',h:'Custom',demo:'demo/memoria/'},
+ {n:'Menu digital QR',ic:'📱',kc:'#F2C14E',k:'Usaha',p:'Menu online untuk warung dan kafe: pembeli scan QR di meja, lihat menu dan harga, lalu pesan lewat WhatsApp.',st:'Bisa dicoba',h:'Rp 75 ribu',demo:'demo/menu-qr/'},
+ {n:'Aplikasi RT',ic:'🏘️',kc:'#46AE72',k:'Warga',p:'Kas RT yang transparan, data dan surat warga, serta kegiatan dan panitia karang taruna.',st:'Bisa dicoba',h:'Rp 50 ribu',demo:'demo/aplikasi-rt/'}];
 const ALL=[...KARYA,...LAIN];
 document.getElementById('karya').innerHTML=KARYA.map((x,i)=>`<section id="k${i+1}" style="--kc:${x.kc}"><div><div class="p"><span class="bn">0${i+1}</span>
  <div class="row"><span class="dots">${KARYA.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><span class="beta">${x.gratis?'GRATIS':'BETA'}</span><span class="meta">${x.k}</span></div>
@@ -279,7 +282,7 @@ const ILL=[
    +L(.5,`<rect x="34" y="34" width="160" height="112" rx="14" fill="#30343D" stroke="#F2EDE4" stroke-opacity=".1"/>`+T(50,58,'KAS RT 05',10,'#F2EDE4',800)+T(50,86,'Rp 4,2 jt',22,'#46AE72',800)+[18,26,20,32,28,38].map((h,k)=>`<rect x="${50+k*22}" y="${134-h}" width="14" height="${h}" rx="3" fill="#46AE72" opacity="${.45+k*.1}"/>`).join(''))
    +L(1,`<rect x="210" y="64" width="132" height="120" rx="13" fill="#F2EDE4"/><path d="M210 77a13 13 0 0 1 13-13h106a13 13 0 0 1 13 13v15H210Z" fill="#46AE72"/>`+T(224,83,'Agenda warga',11,'#fff',800)+[['17 Agu','Lomba 17-an'],['24 Agu','Kerja bakti'],['01 Sep','Rapat kas']].map(([d,t],k)=>`<circle cx="226" cy="${110+k*26}" r="4" fill="${['#E2622F','#46AE72','#9B7BEF'][k]}"/>`+T(236,108+k*26,d,9,'#17191E',800)+T(236,120+k*26,t,9,'#17191E',500)).join(''))];
 document.getElementById('semua').innerHTML=ALL.map((x,i)=>`<article class="kr" style="--kc:${x.kc}"><div class="ill"><span class="nm">${String(i+1).padStart(2,'0')}</span><svg viewBox="0 0 370 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ILL[i]()}</svg></div>
- <div class="bd"><div class="tg"><span class="st">${x.st||(x.gratis?'Gratis':'Beta')}</span><span>${x.k}</span></div><h3>${x.n}</h3><p>${x.p}</p>
+ <div class="bd"><div class="tg"><span class="st">${x.st||(x.gratis?'Gratis':'Beta')}</span><span>${x.k}</span></div><h3>${x.n}</h3><p>${x.p}</p><div class="kh">${x.gratis?'<b>Gratis</b>':x.h==='Custom'?'<b>Pesan versi custom</b>':`<small>Mulai</small> <b>${x.h}</b>`}</div>
  <div class="bt"><button data-demo="${i}">Coba demo</button><button data-pesan="${x.n}">${x.st==='Segera hadir'?'Saya minat':'Pesan'}</button></div></div></article>`).join('')
  +`<article class="kr kr-end"><b>✦</b><h3>Punya ide lain?</h3><p>Ceritakan kebutuhanmu. Bisa jadi itu karya berikutnya di etalase ini.</p><a class="b" href="#pesan">Ceritakan idemu →</a></article>`;
 document.getElementById('hsAll').textContent=String(ALL.length).padStart(2,'0');
@@ -413,7 +416,7 @@ const isl=new T.Group();stage.add(isl);slab(isl,10.4,10.4,.5,.9,'#FCEBD5',0,-.66
 const Q=[[-2.55,-2.55],[2.55,-2.55],[2.55,2.55],[-2.55,2.55]];
 // C: tablet
 const tab=new T.Group();stage.add(tab);slab(tab,5.5,7.1,.34,.55,'#0E1013',0,-.5);
-const UI=[['Stars Solution','Pilih karya'],['Siteplan','12 kavling tersedia'],['Undangan','Rani & Dimas'],['Kalkulator SPK','3 alternatif dihitung'],['Profil desa','Peta aset dan UMKM']].map(([a,b],i)=>paint(1000,1320,(c,w,h)=>{c.fillStyle='#1F2228';c.fillRect(0,0,w,h);c.fillStyle='#F2EDE4';c.font=F(74);c.fillText(a,60,112);c.font=F(38,500);c.fillText(b,60,170);c.fillStyle='#2A2E36';c.fillRect(0,212,w,h-430);c.fillStyle='#F2C14E';c.beginPath();c.roundRect(60,h-172,w-120,118,24);c.fill();c.fillStyle='#17191E';c.textAlign='center';c.font=F(46,700);c.fillText(i?'Pesan karya ini':'Lihat semua demo',w/2,h-97)}));
+const UI=[['Stars Solution','Pilih karya'],['Agen properti','18 calon pembeli'],['Undangan','Rani & Dimas'],['Kalkulator SPK','3 alternatif dihitung'],['Profil desa','Peta aset dan UMKM']].map(([a,b],i)=>paint(1000,1320,(c,w,h)=>{c.fillStyle='#1F2228';c.fillRect(0,0,w,h);c.fillStyle='#F2EDE4';c.font=F(74);c.fillText(a,60,112);c.font=F(38,500);c.fillText(b,60,170);c.fillStyle='#2A2E36';c.fillRect(0,212,w,h-430);c.fillStyle='#F2C14E';c.beginPath();c.roundRect(60,h-172,w-120,118,24);c.fill();c.fillStyle='#17191E';c.textAlign='center';c.font=F(46,700);c.fillText(i?'Pesan karya ini':'Lihat semua demo',w/2,h-97)}));
 const screen=add(tab,new T.PlaneGeometry(5.05,6.66),UI[0],0,-.15,0);screen.rotation.x=-Math.PI/2;screen.castShadow=false;
 
 /* ---------- gerak: p = 0 pembuka, 1-4 karya, 5 penutup ---------- */

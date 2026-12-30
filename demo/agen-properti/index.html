@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Agen Properti · Demo Stars Solution</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+:root{--c:#C2410C;--bg:#FAF6F1;--card:#fff;--ink:#1F1A17;--mut:#7A6E66;--line:#ECE3DA;--hot:#DC2626;--warm:#D97706;--cold:#64748B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 14.5px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+header b{display:block;font-size:15px}header small{color:var(--mut);font-size:12px}
+.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--c);color:#fff;display:inline-flex;gap:6px;align-items:center;justify-content:center;text-decoration:none;font-size:14px}
+.btn.g{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.s{padding:6px 10px;font-size:12.5px}.btn.wa{background:#25D366;color:#073B1C}
+.live{background:#1F1A17;color:#fff}.live .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 0 #EF444480;animation:p 1.4s infinite}@keyframes p{70%{box-shadow:0 0 0 10px #EF444400}}
+.live form{margin-left:auto;display:flex;gap:6px}.live input{width:120px;border:0;border-radius:9px;padding:7px 10px;color:var(--ink)}
+.hero{padding:26px 0 14px}.hero h1{font-size:28px;letter-spacing:-.02em}.hero p{color:var(--mut)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.filt select,.filt label{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:90px}
+.rm{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:.2s;position:relative}.rm:hover{transform:translateY(-3px);box-shadow:0 12px 30px #0000000f}
+.rm svg{display:block;width:100%;height:150px}
+.kd{position:absolute;top:10px;left:10px;background:#1F1A17;color:#fff;font-weight:800;padding:4px 10px;border-radius:8px;font-size:15px}
+.lb{position:absolute;top:10px;right:10px;background:#fff;color:var(--c);font-weight:800;padding:4px 9px;border-radius:8px;font-size:11.5px}
+.ov{position:absolute;inset:0 0 auto;height:150px;display:grid;place-items:center;background:#1F1A1799;color:#fff;font-weight:800;letter-spacing:.15em;font-size:18px}
+.rm .bd{padding:14px 16px 16px}.rm h3{font-size:15.5px}.rm .lok{color:var(--mut);font-size:13px}.rm .hg{font-size:19px;font-weight:800;color:var(--c);margin:6px 0 4px}
+.sp{display:flex;gap:10px;color:var(--mut);font-size:12.5px;flex-wrap:wrap}
+.mod{position:fixed;inset:0;background:#0007;display:none;place-items:center;z-index:50;padding:16px}.mod.on{display:grid}
+.box{background:var(--card);border-radius:20px;max-width:720px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.box .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:18px;z-index:2}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:20px}.det svg{width:100%;height:200px;border-radius:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px}th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.kpr{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:8px}.kpr b.big{font-size:24px;color:var(--c)}
+.kpr label{display:flex;justify-content:space-between;gap:8px;font-size:13px;align-items:center}.kpr input[type=range]{width:55%;accent-color:var(--c)}
+.f{display:grid;gap:8px;padding:20px}.f input,.f select{border:1.5px solid var(--line);border-radius:10px;padding:10px;width:100%;background:var(--bg)}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-90px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;transition:.25s;z-index:80}.toast.on{transform:translate(-50%,0)}
+/* ruang agen */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}.tabs button{border:0;background:var(--card);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}.tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.kp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.kp small{color:var(--mut)}.kp b{display:block;font-size:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}.card h3{font-size:16px;margin-bottom:10px}
+.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;color:#fff}.pill.panas{background:var(--hot)}.pill.hangat{background:var(--warm)}.pill.dingin{background:var(--cold)}
+.todo{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}.todo:last-child{border:0}.todo .w{flex:1}.todo small{color:var(--mut)}
+.bar{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;font-size:13px;margin:6px 0}.bar i{display:block;height:12px;border-radius:6px;background:var(--c)}.bar i.b{background:#25D366}
+.tip{background:#FFF4E5;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:10px}
+.stage{background:#1F1A17;color:#fff;border-radius:22px;padding:26px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:center}
+.stage .big{font-size:70px;font-weight:800;line-height:1;color:#FDBA74}.stage h2{font-size:26px;margin:8px 0}.stage .hg{font-size:30px;font-weight:800}.stage ul{padding-left:18px;margin:10px 0;opacity:.85}
+.stage .qr{background:#fff;border-radius:16px;padding:14px;text-align:center;color:var(--ink);font-size:12.5px;font-weight:700}.stage .qr svg{width:100%;height:auto;max-width:220px}
+@media(max-width:760px){.det,.stage{grid-template-columns:1fr}.k4{grid-template-columns:1fr 1fr}.bar{grid-template-columns:100px 1fr 44px}.live form{margin-left:0}.stage .big{font-size:52px}.box{padding-bottom:50px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo" id="lg"></div><div><b id="nm"></b><small id="ag"></small></div><span style="flex:1"></span><button class="btn g" id="mAgen">🔐 Ruang agen</button></div></header>
+<div id="app"></div>
+<div class="mod" id="mod"><div class="box"><button class="x" onclick="tutup()">×</button><div id="mb"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const A=window.AGEN,$=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),KEY='ss-agen-v1';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jt=n=>n>=1e9?(n/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M':(n/1e6).toLocaleString('id-ID',{maximumFractionDigits:0})+' jt';
+document.documentElement.style.setProperty('--c',A.warna);$('#lg').textContent=A.nama[0];$('#nm').textContent=A.nama;$('#ag').textContent='Agen: '+A.agen+' · '+A.kota;
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){const now=Date.now();S={rumah:A.rumah,kunj:{...A.kunjungan},calon:A.calon.map((c,i)=>({...c,id:i+1,t:now+c.jam*36e5,sudah:false,ev:c.aksi.map(a=>({a,k:c.rumah}))})),aku:null,ev:[],view:'publik',tab:'hari',live:0}}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+const R=k=>S.rumah.find(r=>r.kode==k);
+const cicil=(h,dp=20,th=15)=>{const p=h*(1-dp/100),i=A.bunga/1200,n=th*12;return p*i/(1-Math.pow(1+i,-n))};
+function art(r,h=150){const c=r.warna;return`<svg viewBox="0 0 320 ${h}" preserveAspectRatio="xMidYMid slice"><rect width="320" height="${h}" fill="${c}" opacity=".25"/><rect y="${h-26}" width="320" height="26" fill="${c}" opacity=".45"/>
+ <g transform="translate(${r.lb>80?70:95} ${h-112})"><path d="M-10 46 L${r.lb>80?90:65} 0 L${r.lb>80?190:140} 46Z" fill="${c}"/><rect x="0" y="44" width="${r.lb>80?180:130}" height="${r.lb>80?66:66}" fill="#fff"/>
+ ${r.lb>80?'<rect x="0" y="40" width="180" height="6" fill="#0002"/>':''}<rect x="${r.lb>80?78:52}" y="70" width="26" height="40" rx="2" fill="${c}"/><rect x="16" y="62" width="26" height="22" rx="2" fill="#9CC9E8"/><rect x="${r.lb>80?136:92}" y="62" width="26" height="22" rx="2" fill="#9CC9E8"/></g>
+ <circle cx="40" cy="${h-34}" r="16" fill="#4E8B4A" opacity=".8"/><rect x="38" y="${h-26}" width="4" height="14" fill="#5B4636"/></svg>`}
+/* ===== jejak minat ===== */
+function catat(a,k,extra={}){if(a==='lihat')S.kunj[k]=(S.kunj[k]||0)+1;S.ev.push({a,k,...extra});
+ if(S.aku){const c=S.calon.find(c=>c.id===S.aku);c.ev.push({a,k});c.rumah=k;c.t=Date.now();if(extra.cicilan)c.cicilan=extra.cicilan;if(extra.survei)c.survei=extra.survei}save()}
+const skor=c=>{let v=0,l=0;c.ev.forEach(e=>{if(e.a==='lihat'){if(l<3){v++;l++}}else v+={kpr:2,wa:3,survei:5}[e.a]||0});return v>=6?'panas':v>=3?'hangat':'dingin'};
+/* ===== halaman publik ===== */
+let F={lok:'',max:0,kt:0,jual:false};
+function publik(){const lok=[...new Set(S.rumah.map(r=>r.lokasi))];
+ $('#app').innerHTML=`${A.sedangLive?`<div class="live"><div class="wrap"><span class="dot"></span><b>Sedang LIVE di ${esc(A.liveDi)}</b><span style="opacity:.75">Lihat kode rumah di layar, lalu ketik di sini</span><form id="fkd"><input id="kd" inputmode="numeric" placeholder="Kode, mis. 12"><button class="btn s">Buka</button></form></div></div>`:''}
+ <div class="wrap"><div class="hero"><h1>Cari rumah di ${esc(A.kota)}</h1><p>${S.rumah.filter(r=>r.status==='tersedia').length} rumah tersedia · data lengkap, hitung cicilan sendiri, jadwalkan survei.</p></div>
+ <div class="filt"><select id="fl"><option value="">Semua lokasi</option>${lok.map(l=>`<option${F.lok===l?' selected':''}>${l}</option>`).join('')}</select>
+ <select id="fh"><option value="0">Semua harga</option>${[200e6,500e6,800e6,1e9].map(v=>`<option value="${v}"${F.max==v?' selected':''}>Sampai ${jt(v)}</option>`).join('')}</select>
+ <select id="fk"><option value="0">Kamar berapa saja</option>${[2,3,4].map(v=>`<option value="${v}"${F.kt==v?' selected':''}>Minimal ${v} kamar</option>`).join('')}</select>
+ <label><input type="checkbox" id="fj"${F.jual?' checked':''}> Sembunyikan yang terjual</label></div><div class="grid" id="grid"></div></div>`;
+ const g=()=>{F={lok:$('#fl').value,max:+$('#fh').value,kt:+$('#fk').value,jual:$('#fj').checked};
+  const L=S.rumah.filter(r=>(!F.lok||r.lokasi===F.lok)&&(!F.max||r.harga<=F.max)&&r.kt>=F.kt&&!(F.jual&&r.status==='terjual'));
+  $('#grid').innerHTML=L.map(r=>`<div class="rm" data-r="${r.kode}">${art(r)}<span class="kd">#${r.kode}</span>${r.label&&r.status==='tersedia'?`<span class="lb">${esc(r.label)}</span>`:''}${r.status!=='tersedia'?`<div class="ov">${r.status.toUpperCase()}</div>`:''}
+   <div class="bd"><h3>${esc(r.judul)}</h3><div class="lok">📍 ${esc(r.lokasi)}</div><div class="hg">${rp(r.harga)}</div><div class="sp"><span>LT ${r.lt} m²</span><span>LB ${r.lb} m²</span><span>🛏 ${r.kt}</span><span>🚿 ${r.km}</span><span>${r.sertifikat}</span></div></div></div>`).join('')||'<p style="color:var(--mut)">Tidak ada rumah yang cocok dengan filter.</p>'};
+ ['#fl','#fh','#fk','#fj'].forEach(s=>$(s).onchange=g);g();
+ if($('#fkd'))$('#fkd').onsubmit=e=>{e.preventDefault();const k=$('#kd').value.replace(/\D/g,'');R(k)?buka(k):toast('Kode #'+k+' tidak ditemukan')}}
+let cur=null,kp={dp:20,th:15};
+function buka(k){const r=R(k);cur=r;catat('lihat',r.kode);history.replaceState(null,'','?r='+r.kode);
+ $('#mb').innerHTML=`<div class="det"><div>${art(r,200)}<h2 style="margin-top:12px;font-size:20px">#${r.kode} · ${esc(r.judul)}</h2><p style="color:var(--mut)">📍 ${esc(r.lokasi)}, ${esc(A.kota)}</p>
+  <table style="margin-top:10px"><tr><td>Harga</td><td><b>${rp(r.harga)}</b></td></tr><tr><td>Luas tanah / bangunan</td><td>${r.lt} / ${r.lb} m²</td></tr><tr><td>Kamar tidur / mandi</td><td>${r.kt} / ${r.km}</td></tr><tr><td>Sertifikat</td><td>${r.sertifikat}</td></tr><tr><td>Status</td><td>${r.status==='tersedia'?'✅ Tersedia':r.status==='booking'?'⏳ Sudah di-booking':'❌ Terjual'}</td></tr></table>
+  <ul style="padding-left:18px;color:var(--mut);font-size:13.5px">${r.jarak.map(j=>`<li>${esc(j)}</li>`).join('')}</ul></div>
+  <div style="display:grid;gap:12px;align-content:start"><div class="kpr"><b>Hitung cicilan KPR</b>
+  <label>Uang muka <span><input type="range" id="dp" min="10" max="50" step="5" value="${kp.dp}"> <b id="dpv"></b></span></label>
+  <label>Lama cicilan <select id="th">${[5,10,15,20].map(t=>`<option${t==kp.th?' selected':''}>${t}</option>`).join('')}</select> tahun</label>
+  <small style="color:var(--mut)">Cicilan per bulan (bunga ${A.bunga}%)</small><b class="big" id="cc"></b><small id="dpr" style="color:var(--mut)"></small></div>
+  ${r.status==='terjual'?'<p class="tip">Rumah ini sudah terjual. Tanya agen untuk rumah serupa.</p>':''}
+  <button class="btn wa" id="bWa">💬 Tanya rumah #${r.kode} via WhatsApp</button><button class="btn" id="bSv">📅 Jadwalkan survei</button>
+  <small style="color:var(--mut);text-align:center">Agen: ${esc(A.agen)}</small></div></div>`;
+ const hit=(log)=>{kp={dp:+$('#dp').value,th:+$('#th').value};const c=cicil(r.harga,kp.dp,kp.th);$('#dpv').textContent=kp.dp+'%';$('#cc').textContent=rp(c);$('#dpr').textContent='Uang muka '+rp(r.harga*kp.dp/100);if(log)catat('kpr',r.kode,{cicilan:Math.round(c)})};
+ hit();let tk;$('#dp').oninput=()=>{hit();clearTimeout(tk);tk=setTimeout(()=>hit(1),800)};$('#th').onchange=()=>hit(1);
+ $('#bWa').onclick=()=>kenal(()=>{catat('wa',r.kode);open(`https://wa.me/${A.wa}?text=${encodeURIComponent(`Halo ${A.agen}, saya tertarik rumah #${r.kode} (${r.judul}, ${r.lokasi}, ${rp(r.harga)}). Masih tersedia?`)}`,'_blank');toast('Minatmu tercatat. Agen akan segera membalas.')});
+ $('#bSv').onclick=()=>kenal(survei);$('#mod').classList.add('on')}
+function kenal(next){if(S.aku)return next();
+ $('#mb').innerHTML=`<form class="f" id="fn"><h2>Boleh kenalan dulu?</h2><p style="color:var(--mut)">Supaya agen bisa membalas dan tidak tertukar dengan penonton lain.</p><input name="n" required placeholder="Nama kamu"><input name="h" required inputmode="tel" placeholder="Nomor WhatsApp"><select name="d"><option>Live TikTok</option><option>Instagram</option><option>Grup Facebook</option><option>Teman</option></select><button class="btn">Lanjut</button></form>`;
+ $('#fn').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),id=Date.now();S.calon.push({id,nama:f.get('n'),hp:f.get('h'),dari:f.get('d'),rumah:cur.kode,cicilan:0,t:id,sudah:false,ev:S.ev.slice()});S.aku=id;save();buka(cur.kode);next()}}
+function survei(){const hari=[...Array(5)].map((_,i)=>{const d=new Date(Date.now()+(i+1)*864e5);return d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})});
+ $('#mb').innerHTML=`<form class="f" id="fs"><h2>Survei rumah #${cur.kode}</h2><p style="color:var(--mut)">${esc(cur.judul)} · ${esc(cur.lokasi)}</p><select name="d">${hari.map(h=>`<option>${h}</option>`).join('')}</select><select name="j"><option>09.00</option><option>10.00</option><option>13.00</option><option>15.30</option></select><button class="btn">Kirim jadwal</button></form>`;
+ $('#fs').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);catat('survei',cur.kode,{survei:f.get('d')+', '+f.get('j')});tutup();toast('Jadwal survei terkirim ke agen ✓')}}
+function tutup(){$('#mod').classList.remove('on');history.replaceState(null,'',location.pathname);if(S.view==='agen')agen()}
+$('#mod').onclick=e=>{if(e.target.id==='mod')tutup()};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-r]');if(c&&S.view==='publik')buka(c.dataset.r)});
+/* ===== ruang agen ===== */
+$('#mAgen').onclick=()=>{if(S.view==='agen'){S.view='publik';save();render();return}const p=prompt('PIN ruang agen (demo: '+A.pin+')');if(p===A.pin){S.view='agen';save();render()}else if(p!==null)toast('PIN salah')};
+const waAgen=c=>`https://wa.me/${c.hp.replace(/\D/g,'').replace(/^0/,'62')}?text=${encodeURIComponent(`Halo ${c.nama}, saya ${A.agen} dari ${A.nama}. Terima kasih sudah melihat rumah #${c.rumah} (${R(c.rumah).judul}). ${c.survei?'Saya konfirmasi survei '+c.survei+' ya.':'Mau saya kirim foto & video lengkapnya, atau jadwalkan survei?'}`)}`;
+const urut=()=>S.calon.slice().sort((a,b)=>({panas:0,hangat:1,dingin:2}[skor(a)]-{panas:0,hangat:1,dingin:2}[skor(b)])||b.t-a.t);
+const lalu=t=>{const j=Math.round((Date.now()-t)/36e5);return j<1?'baru saja':j<24?j+' jam lalu':Math.round(j/24)+' hari lalu'};
+const AK={lihat:'👀',kpr:'🧮',wa:'💬',survei:'📅'};
+const T={
+ hari(){const L=urut().filter(c=>!c.sudah&&skor(c)!=='dingin'),sv=S.calon.filter(c=>c.survei);
+  return`<div class="k4"><div class="kp"><small>Calon pembeli</small><b>${S.calon.length}</b></div><div class="kp"><small>🔥 Panas</small><b style="color:var(--hot)">${S.calon.filter(c=>skor(c)==='panas').length}</b></div><div class="kp"><small>Survei terjadwal</small><b>${sv.length}</b></div><div class="kp"><small>Total kunjungan</small><b>${Object.values(S.kunj).reduce((a,b)=>a+b,0)}</b></div></div>
+  <div class="card"><h3>☀️ Hari ini, hubungi ${L.length} orang ini</h3>${L.map(c=>`<div class="todo"><span class="pill ${skor(c)}">${skor(c)}</span><div class="w"><b>${esc(c.nama)}</b> · rumah #${c.rumah}${c.cicilan?` · sanggup ±${rp(c.cicilan)}/bln`:''}<br><small>${c.ev.map(e=>AK[e.a]).join(' ')} · ${esc(c.dari)} · ${lalu(c.t)}${c.survei?` · <b>survei ${esc(c.survei)}</b>`:''}</small></div><a class="btn wa s" target="_blank" rel="noopener" href="${waAgen(c)}">Hubungi</a><button class="btn g s" data-sd="${c.id}">✓ Sudah</button></div>`).join('')||'<p style="color:var(--mut)">Semua sudah dihubungi. Mantap!</p>'}</div>`},
+ calon(){return`<div class="card"><h3>Buku calon pembeli</h3><div style="overflow-x:auto"><table><tr><th>Skor</th><th>Nama</th><th>Rumah incaran</th><th>Sanggup cicil</th><th>Jejak</th><th>Sumber</th><th>Kapan</th><th></th></tr>
+  ${urut().map(c=>`<tr style="${c.sudah?'opacity:.5':''}"><td><span class="pill ${skor(c)}">${skor(c)}</span></td><td><b>${esc(c.nama)}</b><br><small>${esc(c.hp)}</small></td><td>#${c.rumah} ${esc(R(c.rumah).lokasi)}</td><td>${c.cicilan?rp(c.cicilan):'–'}</td><td>${c.ev.map(e=>AK[e.a]).join('')}</td><td>${esc(c.dari)}</td><td>${lalu(c.t)}</td><td><a class="btn wa s" target="_blank" rel="noopener" href="${waAgen(c)}">WA</a></td></tr>`).join('')}</table></div>
+  <p style="color:var(--mut);font-size:12.5px;margin-top:10px">👀 lihat · 🧮 hitung KPR · 💬 klik WA · 📅 minta survei. Skor naik otomatis dari jejak ini.</p></div>`},
+ laporan(){const st=S.rumah.map(r=>{const ev=S.calon.flatMap(c=>c.ev).concat(S.aku?[]:S.ev).filter(e=>e.k==r.kode);return{r,v:S.kunj[r.kode]||0,wa:ev.filter(e=>e.a==='wa').length,kpr:ev.filter(e=>e.a==='kpr').length,sv:ev.filter(e=>e.a==='survei').length}}).sort((a,b)=>b.v-a.v),mx=Math.max(...st.map(s=>s.v),1);
+  const top=st[0],sepi=st.filter(s=>s.r.status==='tersedia'&&s.v>=50&&s.wa===0)[0];
+  return`<div class="card"><h3>Rumah mana yang paling diminati?</h3>${st.map(s=>`<div class="bar"><span>#${s.r.kode} ${esc(s.r.lokasi)}</span><div><i style="width:${s.v/mx*100}%"></i></div><b>${s.v}</b></div>`).join('')}
+  <div class="tip">💡 <b>#${top.r.kode}</b> paling banyak dilihat (${top.v} kali). Tampilkan lagi di awal live berikutnya.${sepi?`<br>⚠️ <b>#${sepi.r.kode}</b> dilihat ${sepi.v} kali tapi belum ada yang klik WA. Mungkin harga atau fotonya perlu diperbaiki.`:''}</div></div>
+  <div class="card"><h3>Rincian per rumah</h3><div style="overflow-x:auto"><table><tr><th>Rumah</th><th>Dilihat</th><th>Hitung KPR</th><th>Klik WA</th><th>Survei</th><th>Status</th></tr>${st.map(s=>`<tr><td>#${s.r.kode} ${esc(s.r.judul)}</td><td>${s.v}</td><td>${s.kpr}</td><td>${s.wa}</td><td>${s.sv}</td><td>${s.r.status}</td></tr>`).join('')}</table></div></div>`},
+ live(){const L=S.rumah.filter(r=>r.status!=='terjual'),r=L[S.live%L.length],url=location.origin+location.pathname+'?r='+r.kode;let q='';try{const x=qrcode(0,'M');x.addData(url);x.make();q=x.createSvgTag({cellSize:4,margin:1,scalable:true})}catch(e){}
+  return`<p style="color:var(--mut);margin-bottom:10px">Buka layar ini di HP kedua atau laptop saat live. Ganti rumah dengan tombol ← → atau tombol keyboard panah.</p>
+  <div class="stage"><div><span class="dot" style="display:inline-block"></span> <b>LIVE</b><div class="big">#${r.kode}</div><h2>${esc(r.judul)}</h2><div class="hg">${rp(r.harga)}</div><div style="opacity:.8">Cicilan mulai ${rp(cicil(r.harga,20,20))}/bln · ${r.lokasi}</div>
+  <ul><li>LT ${r.lt} m² · LB ${r.lb} m² · ${r.kt} kamar · ${r.sertifikat}</li>${r.jarak.map(j=>`<li>${esc(j)}</li>`).join('')}</ul>${r.label?`<span class="lb" style="position:static">${esc(r.label)}</span>`:''}</div>
+  <div class="qr">${q}<div>Scan atau ketik kode <b>${r.kode}</b> di web ${esc(A.nama)}</div></div></div>
+  <div style="display:flex;gap:8px;margin-top:12px;justify-content:center"><button class="btn g" data-lv="-1">← Sebelumnya</button><button class="btn g" data-lv="1">Berikutnya →</button></div>`},
+ kelola(){return`<div class="card"><h3>Kelola rumah</h3><p style="color:var(--mut);font-size:13px;margin-bottom:8px">Ubah status dari HP. Halaman pembeli langsung ikut berubah.</p><div style="overflow-x:auto"><table><tr><th>Kode</th><th>Rumah</th><th>Harga</th><th>Status</th><th>Label</th></tr>
+  ${S.rumah.map((r,i)=>`<tr><td><b>#${r.kode}</b></td><td>${esc(r.judul)}</td><td>${rp(r.harga)}</td><td><select data-st="${i}">${['tersedia','booking','terjual'].map(s=>`<option${r.status===s?' selected':''}>${s}</option>`).join('')}</select></td><td><select data-lb="${i}">${['','Sisa 2 unit','Turun harga','Baru','Ramai disurvei','Lokasi strategis','Cocok usaha'].map(s=>`<option${r.label===s?' selected':''} value="${s}">${s||'(tanpa label)'}</option>`).join('')}</select></td></tr>`).join('')}</table></div></div>
+  <p style="color:var(--mut);font-size:12.5px">Butuh siteplan perumahan interaktif juga? <a href="../siteplan/" style="color:var(--c);font-weight:700">Lihat demo siteplan →</a></p>`}};
+const TB=[['hari','☀️ Hari ini'],['calon','👥 Calon pembeli'],['laporan','📊 Laporan rumah'],['live','🔴 Mode Live'],['kelola','🏠 Kelola rumah']];
+function agen(){$('#app').innerHTML=`<div class="wrap" style="padding-bottom:90px"><div class="hero" style="padding-bottom:0"><h1>Ruang agen · ${esc(A.agen)}</h1><p>Semua yang tertarik dari live, Instagram, dan grup tercatat di sini otomatis.</p></div>
+ <div class="tabs">${TB.map(([k,l])=>`<button data-tb="${k}" class="${S.tab===k?'on':''}">${l}</button>`).join('')}<span style="flex:1"></span><button id="rst" class="btn g s">↺ Reset demo</button></div><div id="tb">${T[S.tab]()}</div></div>`;
+ $('#rst').onclick=()=>{if(confirm('Kembalikan data demo ke awal?')){localStorage.removeItem(KEY);location.href=location.pathname}}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tb]');if(t){S.tab=t.dataset.tb;save();agen()}
+ const s=e.target.closest('[data-sd]');if(s){S.calon.find(c=>c.id==s.dataset.sd).sudah=true;save();agen();toast('Ditandai sudah dihubungi')}
+ const l=e.target.closest('[data-lv]');if(l){S.live=(S.live+(+l.dataset.lv)+S.rumah.length)%S.rumah.length;save();agen()}});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-st]');if(s){S.rumah[s.dataset.st].status=s.value;save();toast('Status #'+S.rumah[s.dataset.st].kode+' → '+s.value)}
+ const b=e.target.closest('[data-lb]');if(b){S.rumah[b.dataset.lb].label=b.value;save();toast('Label diperbarui')}});
+addEventListener('keydown',e=>{if(S.view==='agen'&&S.tab==='live'&&/Arrow(Left|Right)/.test(e.key)){S.live=(S.live+(e.key==='ArrowRight'?1:-1)+S.rumah.length)%S.rumah.length;save();agen()}});
+function render(){$('#mAgen').textContent=S.view==='agen'?'← Halaman pembeli':'🔐 Ruang agen';S.view==='agen'?agen():publik()}
+render();const q=new URLSearchParams(location.search).get('r');if(q&&R(q)){S.view='publik';render();buka(q)}
+</script>
+<script src="../banner.js"></script>
+</body>
+</html>
