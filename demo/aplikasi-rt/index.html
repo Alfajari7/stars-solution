@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplikasi RT · Demo Stars Solution</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="config.js"></script>
+<style>
+:root{--c:#2E8B57;--bg:#F2F5F3;--card:#fff;--ink:#14231B;--mut:#62736A;--line:#E0E8E3;--in:#1E8E4E;--out:#D0473B;--warn:#D9921A}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14.5px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;display:grid;grid-template-columns:250px 1fr}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+nav.side{background:var(--ink);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 6px 18px}
+.brand i{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--c);display:grid;place-items:center;font-size:20px}
+.brand b{display:block;font-size:15px}.brand small{opacity:.6;font-size:11.5px}
+nav.side button{border:0;background:none;color:#ffffffb0;text-align:left;padding:10px 12px;border-radius:11px;font-weight:700;cursor:pointer;display:flex;gap:10px;align-items:center}
+nav.side button.on{background:#ffffff14;color:#fff}nav.side button:hover{color:#fff}
+.role{margin-top:auto;background:#ffffff10;border-radius:14px;padding:12px}
+.role small{opacity:.65;font-size:11.5px;display:block;margin-bottom:6px}
+.role select{width:100%;border:0;border-radius:9px;padding:8px;background:#fff;color:var(--ink);font-weight:700}
+main{padding:76px 28px 100px;overflow-y:auto;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ph h1{font-size:26px;letter-spacing:-.02em}.ph p{color:var(--mut)}
+.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--c);color:#fff;display:inline-flex;gap:6px;align-items:center;text-decoration:none;font-size:14px}
+.btn.g{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.s{padding:6px 10px;font-size:12.5px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.3fr 1fr}
+.card{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.card h3{font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.kpi small{color:var(--mut)}.kpi b{display:block;font-size:22px;letter-spacing:-.02em}.kpi.h{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#0b1a12));color:#fff;border:0}.kpi.h small{color:#ffffffc0}
+.ann{padding:12px 0;border-bottom:1px dashed var(--line)}.ann:last-child{border:0}.ann b{display:block}.ann small{color:var(--mut)}
+.ev{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.ev:last-child{border:0}
+.dt{width:48px;text-align:center;border-radius:12px;background:var(--bg);padding:6px 0;flex:none}.dt b{display:block;font-size:18px;line-height:1}.dt small{font-size:11px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}td.n{text-align:right;font-weight:700;white-space:nowrap}
+.in{color:var(--in)}.out{color:var(--out)}
+.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}.pill.ok{background:#E3F5EA;color:var(--in)}.pill.no{background:#FCE8E6;color:var(--out)}.pill.w{background:#FDF1DC;color:var(--warn)}.pill.n{background:var(--bg);color:var(--mut)}
+.chk{width:30px;height:30px;border-radius:9px;border:0;cursor:pointer;font-weight:800}.chk.ok{background:#E3F5EA;color:var(--in)}.chk.no{background:#FCE8E6;color:var(--out)}
+.chk:disabled{cursor:default}
+.bars{display:flex;align-items:flex-end;gap:14px;height:130px;padding-top:10px}.bars div{flex:1;display:grid;gap:4px;justify-items:center;font-size:11.5px;color:var(--mut)}
+.bars .pair{display:flex;gap:4px;align-items:flex-end;height:100px}.bars i{width:18px;border-radius:6px 6px 3px 3px}
+.lock{font-size:12.5px;color:var(--mut);background:var(--bg);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+form.f{display:grid;grid-template-columns:120px 1fr 130px 140px auto;gap:8px;margin-bottom:12px}
+form.f input,form.f select,.sf select,.sf input{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);width:100%}
+.kg{display:grid;gap:12px}
+.kgi{display:grid;grid-template-columns:1fr 280px;gap:16px}
+.kgi h3{margin:0;font-size:17px}.kgi .meta{color:var(--mut);font-size:13px;margin:2px 0 10px}
+.prog{height:9px;border-radius:99px;background:var(--bg);overflow:hidden;margin:6px 0}.prog i{display:block;height:100%;background:var(--c)}
+.pn{background:var(--bg);border-radius:14px;padding:12px;font-size:13px;display:grid;gap:4px}.pn b{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.td{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:3px 0}.td input{accent-color:var(--c);width:17px;height:17px}
+.sf{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px}
+.surat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:36px 42px;max-width:640px;font:400 14px/1.7 "Times New Roman",serif;color:#000}
+.surat .kop{text-align:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:16px}.surat .kop b{font-size:16px;display:block}
+.surat table td{border:0;padding:2px 6px;font-size:14px}.surat .ttd{margin-top:30px;margin-left:auto;width:220px;text-align:center}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-80px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;transition:.25s;z-index:60}.toast.on{transform:translate(-50%,0)}
+.mob{display:none}
+@media(max-width:900px){body{grid-template-columns:1fr}nav.side{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;padding:6px;z-index:20;justify-content:space-around}
+ nav.side .brand,nav.side .role{display:none}nav.side button{flex-direction:column;gap:0;font-size:10.5px;padding:6px 4px}.mob{display:block;margin-bottom:12px}
+ .g4{grid-template-columns:1fr 1fr}.g2,.kgi{grid-template-columns:1fr}main{padding:70px 14px 100px}form.f,.sf{grid-template-columns:1fr 1fr}}
+@media print{nav.side,.ph,.sf,.lock,#ss-demo{display:none!important}body{display:block}main{padding:0}.surat{border:0}}
+</style>
+</head>
+<body data-banner="atas">
+<nav class="side" id="nav"></nav>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+<script>
+const C=window.RT,$=s=>document.querySelector(s),rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),KEY='ss-rt-v1';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.documentElement.style.setProperty('--c',C.warna);
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S={kk:C.kk,kas:C.kas.map((k,i)=>({...k,id:i+1})),keg:C.kegiatan,ann:C.pengumuman,role:'warga',page:'beranda',noSurat:1};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+const ROLES={warga:'Warga (Dewi, A-04)',bendahara:'Bendahara RT',ketua:'Ketua RT'},AKU='A-04';
+const bisa=a=>({kas:['bendahara'],iuran:['bendahara'],surat:['ketua'],ann:['ketua'],keg:['ketua','bendahara']}[a]||[]).includes(S.role);
+const saldo=()=>C.saldoAwal+S.kas.reduce((s,k)=>s+(k.jenis==='masuk'?k.nominal:-k.nominal),0);
+const PG=[['beranda','🏠','Beranda'],['kas','💰','Kas RT'],['iuran','🧾','Iuran'],['warga','👨‍👩‍👧','Data warga'],['kegiatan','🎉','Kegiatan'],['surat','📄','Surat']];
+function nav(){$('#nav').innerHTML=`<div class="brand"><i>🏘</i><span><b>${esc(C.nama)}</b><small>${esc(C.kelurahan.split(',')[0])}</small></span></div>
+ ${PG.map(([k,i,l])=>`<button data-pg="${k}" class="${S.page===k?'on':''}"><span>${i}</span>${l}</button>`).join('')}
+ <div class="role"><small>Lihat sebagai (demo hak akses)</small><select id="role">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}"${S.role===k?' selected':''}>${v}</option>`).join('')}</select></div>`;
+ $('#role').onchange=e=>{S.role=e.target.value;save();render();toast('Sekarang melihat sebagai '+ROLES[S.role])}}
+$('#nav').onclick=e=>{const b=e.target.closest('[data-pg]');if(b){S.page=b.dataset.pg;save();render();$('main').scrollTop=0;scrollTo(0,0)}};
+const roleMob=()=>`<div class="mob"><select id="roleM" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px;font-weight:700">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}"${S.role===k?' selected':''}>👤 Lihat sebagai: ${v}</option>`).join('')}</select></div>`;
+const kunci=a=>bisa(a)?'':`<div class="lock">🔒 Mode baca saja. Hanya ${a==='surat'||a==='ann'?'Ketua RT':'Bendahara'} yang bisa mengubah. Ganti peran di "Lihat sebagai" untuk mencoba.</div>`;
+const tgl=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const P={
+ beranda(){const masuk=S.kas.filter(k=>k.jenis==='masuk').reduce((s,k)=>s+k.nominal,0),keluar=S.kas.filter(k=>k.jenis==='keluar').reduce((s,k)=>s+k.nominal,0),aku=S.kk.find(k=>k.no===AKU),tung=aku.lunas.filter(x=>!x).length,ev=S.keg.filter(k=>k.status!=='Selesai');
+  return`<div class="ph"><div><h1>Halo, warga ${esc(C.nama)} 👋</h1><p>${esc(C.kelurahan)} · Ketua: ${esc(C.ketua)}</p></div></div>
+  <div class="grid g4"><div class="card kpi h"><small>Saldo kas RT</small><b>${rp(saldo())}</b></div><div class="card kpi"><small>Pemasukan bulan ini</small><b class="in">${rp(masuk)}</b></div><div class="card kpi"><small>Pengeluaran bulan ini</small><b class="out">${rp(keluar)}</b></div><div class="card kpi"><small>Jumlah KK · warga</small><b>${S.kk.length} · ${S.kk.reduce((s,k)=>s+k.anggota,0)}</b></div></div>
+  ${S.role==='warga'?`<div class="card" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;${tung?'border-color:#F3C9C4;background:#FFF7F6':''}"><div><b>Iuran keluarga ${esc(aku.nama)} (${AKU})</b><br><small style="color:var(--mut)">${tung?`Ada ${tung} bulan belum dibayar (${rp(tung*C.iuran)})`:'Semua iuran sudah lunas, terima kasih!'}</small></div>${tung?`<button class="btn" onclick="toast('Demo: QRIS / transfer ke bendahara')">Bayar iuran</button>`:'<span class="pill ok">Lunas ✓</span>'}</div>`:''}
+  <div class="grid g2" style="margin-top:14px"><div class="card"><h3>📢 Pengumuman ${bisa('ann')?'<button class="btn s" id="annAdd">+ Buat</button>':''}</h3>${S.ann.map(a=>`<div class="ann"><b>${esc(a.judul)}</b><p>${esc(a.isi)}</p><small>${tgl(a.tgl)}</small></div>`).join('')}</div>
+  <div class="card"><h3>📅 Agenda terdekat</h3>${ev.map(k=>{const d=new Date(k.tgl);return`<div class="ev"><div class="dt"><b>${d.getDate()}</b><small>${d.toLocaleDateString('id-ID',{month:'short'})}</small></div><div><b>${esc(k.nama)}</b><br><small style="color:var(--mut)">Ketua panitia: ${esc(k.panitia.Ketua)}</small></div><span class="pill ${k.status==='Persiapan'?'w':'n'}" style="margin-left:auto">${k.status}</span></div>`}).join('')}</div></div>`},
+ kas(){const bulan={};S.kas.forEach(k=>{const m=k.tgl.slice(0,7);bulan[m]=bulan[m]||{in:0,out:0};bulan[m][k.jenis==='masuk'?'in':'out']+=k.nominal});
+  const hist=[['Okt',650000,410000],['Nov',780000,520000],...Object.entries(bulan).map(([m,v])=>[new Date(m+'-01').toLocaleDateString('id-ID',{month:'short'}),v.in,v.out])],mx=Math.max(...hist.flatMap(h=>[h[1],h[2]]));
+  return`<div class="ph"><div><h1>Kas RT</h1><p>Semua warga bisa melihat, jadi transparan dan tanpa curiga</p></div><button class="btn g" id="csv">⬇ Unduh laporan</button></div>
+  <div class="grid g2"><div class="card kpi h"><small>Saldo saat ini</small><b style="font-size:30px">${rp(saldo())}</b><small>Saldo awal Desember ${rp(C.saldoAwal)}</small></div>
+  <div class="card"><h3>Arus kas 3 bulan <small style="color:var(--mut);font-weight:600"><span class="in">■</span> masuk <span class="out">■</span> keluar</small></h3><div class="bars">${hist.map(h=>`<div><div class="pair"><i style="height:${h[1]/mx*100}px;background:var(--in)"></i><i style="height:${h[2]/mx*100}px;background:var(--out)"></i></div>${h[0]}</div>`).join('')}</div></div></div>
+  <div class="card" style="margin-top:14px"><h3>Buku kas</h3>${kunci('kas')}
+  ${bisa('kas')?`<form class="f" id="fk"><input type="date" name="tgl" value="${new Date().toISOString().slice(0,10)}"><input name="ket" required placeholder="Keterangan"><select name="jenis"><option value="masuk">Pemasukan</option><option value="keluar">Pengeluaran</option></select><input name="nominal" type="number" min="1000" step="500" required placeholder="Nominal"><button class="btn">Simpan</button></form>`:''}
+  <div style="overflow-x:auto"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th style="text-align:right">Nominal</th>${bisa('kas')?'<th></th>':''}</tr></thead><tbody>${S.kas.slice().sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(k=>`<tr><td>${tgl(k.tgl)}</td><td>${esc(k.ket)}</td><td><span class="pill n">${esc(k.kat||'Lainnya')}</span></td><td class="n ${k.jenis==='masuk'?'in':'out'}">${k.jenis==='masuk'?'+':'−'}${rp(k.nominal)}</td>${bisa('kas')?`<td><button class="btn g s" data-hapus="${k.id}">Hapus</button></td>`:''}</tr>`).join('')}</tbody></table></div></div>`},
+ iuran(){const tot=S.kk.length*C.bulan.length,lun=S.kk.reduce((s,k)=>s+k.lunas.filter(Boolean).length,0);
+  return`<div class="ph"><div><h1>Iuran warga</h1><p>${rp(C.iuran)} per KK per bulan · ${lun}/${tot} pembayaran tercatat</p></div></div>
+  <div class="card">${kunci('iuran')}<div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Kepala keluarga</th>${C.bulan.map(b=>`<th style="text-align:center">${b}</th>`).join('')}<th>Tunggakan</th><th></th></tr></thead><tbody>
+  ${S.kk.map((k,i)=>{const t=k.lunas.filter(x=>!x).length;return`<tr${k.no===AKU&&S.role==='warga'?' style="background:#FFFBEA"':''}><td>${k.no}</td><td><b>${esc(k.nama)}</b></td>${k.lunas.map((l,j)=>`<td style="text-align:center"><button class="chk ${l?'ok':'no'}" data-iu="${i}-${j}" ${bisa('iuran')?'':'disabled'} title="${l?'Lunas':'Belum'}">${l?'✓':'✗'}</button></td>`).join('')}
+   <td>${t?`<span class="pill no">${rp(t*C.iuran)}</span>`:'<span class="pill ok">Lunas</span>'}</td><td>${t&&bisa('iuran')?`<a class="btn g s" target="_blank" rel="noopener" href="https://wa.me/${k.hp.replace(/\D/g,'').replace(/^0/,'62')}?text=${encodeURIComponent(`Assalamualaikum ${k.nama}, mengingatkan iuran ${C.nama} ${t} bulan (${rp(t*C.iuran)}). Terima kasih 🙏`)}">💬 Ingatkan</a>`:''}</td></tr>`}).join('')}</tbody></table></div>
+  <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Saat bendahara mencentang iuran, pemasukan otomatis masuk ke buku kas.</p></div>`},
+ warga(){return`<div class="ph"><div><h1>Data warga</h1><p>${S.kk.length} KK · ${S.kk.reduce((s,k)=>s+k.anggota,0)} jiwa · ${S.kk.filter(k=>k.status==='Kontrak').length} pengontrak</p></div><input id="cw" placeholder="Cari nama / nomor rumah" style="border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-width:220px"></div>
+  <div class="card"><div style="overflow-x:auto"><table><thead><tr><th>No rumah</th><th>Kepala keluarga</th><th>Anggota</th><th>Status</th><th>Kontak</th></tr></thead><tbody id="tw"></tbody></table></div>
+  <p style="color:var(--mut);font-size:12.5px;margin-top:10px">🔐 Di versi asli, NIK dan nomor KK hanya bisa dilihat Ketua RT. Warga lain hanya melihat nama dan nomor rumah.</p></div>`},
+ kegiatan(){return`<div class="ph"><div><h1>Kegiatan & kepanitiaan</h1><p>Anggaran dan realisasi tiap acara terbuka untuk semua warga</p></div></div><div class="kg">
+  ${S.keg.map((k,i)=>{const pr=k.tugas.filter(t=>t[1]).length/k.tugas.length*100;return`<div class="card kgi"><div><div style="display:flex;gap:8px;align-items:center"><h3>${esc(k.nama)}</h3><span class="pill ${k.status==='Selesai'?'ok':k.status==='Persiapan'?'w':'n'}">${k.status}</span></div>
+   <div class="meta">📅 ${tgl(k.tgl)} · Anggaran ${rp(k.anggaran)}${k.realisasi?` · Terpakai ${rp(k.realisasi)} (sisa ${rp(k.anggaran-k.realisasi)})`:''}</div>
+   <small style="color:var(--mut)">Progres persiapan ${Math.round(pr)}%</small><div class="prog"><i style="width:${pr}%"></i></div>
+   ${k.tugas.map((t,j)=>`<label class="td"><input type="checkbox" data-tg="${i}-${j}"${t[1]?' checked':''}${bisa('keg')?'':' disabled'}>${esc(t[0])}</label>`).join('')}</div>
+   <div class="pn">${Object.entries(k.panitia).map(([r,n])=>`<div><b>${r}</b><br>${esc(n)}</div>`).join('')}</div></div>`}).join('')}</div>`},
+ surat(){return`<div class="ph"><div><h1>Surat pengantar</h1><p>Dibuat otomatis, tinggal cetak dan ditandatangani</p></div></div>${kunci('surat')}
+  ${bisa('surat')?`<div class="sf"><select id="sk">${S.kk.map((k,i)=>`<option value="${i}">${k.no} · ${esc(k.nama)}</option>`).join('')}</select><select id="sp"><option>Pembuatan / perpanjangan KTP</option><option>Pembuatan Kartu Keluarga</option><option>Pengantar SKCK</option><option>Keterangan domisili</option><option>Pengantar nikah (N1–N4)</option></select><button class="btn" onclick="print()">🖨 Cetak</button></div>`:''}
+  <div class="surat" id="srt"></div>`}
+};
+function suratIsi(){const k=S.kk[+($('#sk')?.value||0)],p=$('#sp')?.value||'Pembuatan / perpanjangan KTP',d=new Date(),rom=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][d.getMonth()];
+ $('#srt').innerHTML=`<div class="kop"><b>RUKUN TETANGGA ${esc(C.nama)}</b>${esc(C.kelurahan)}</div><p style="text-align:center"><b><u>SURAT PENGANTAR</u></b><br>Nomor: ${String(S.noSurat).padStart(3,'0')}/RT${C.nama.match(/\d+/)[0]}/${rom}/${d.getFullYear()}</p>
+ <p>Yang bertanda tangan di bawah ini Ketua ${esc(C.nama)} ${esc(C.kelurahan)}, menerangkan bahwa:</p>
+ <table><tr><td>Nama</td><td>: ${esc(k.nama)}</td></tr><tr><td>Alamat</td><td>: Rumah ${k.no}, ${esc(C.nama)}</td></tr><tr><td>Status</td><td>: Warga ${k.status.toLowerCase()}</td></tr><tr><td>Keperluan</td><td>: <b>${esc(p)}</b></td></tr></table>
+ <p>Orang tersebut benar warga kami dan berkelakuan baik. Demikian surat pengantar ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+ <div class="ttd">Semarang, ${d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}<br>Ketua ${esc(C.nama)}<br><br><br><b><u>${esc(C.ketua)}</u></b></div>`}
+function render(){nav();$('#main').innerHTML=roleMob()+P[S.page]();const m=$('#roleM');if(m)m.onchange=e=>{S.role=e.target.value;save();render()};
+ if(S.page==='warga'){const tw=()=>{const c=$('#cw').value.toLowerCase();$('#tw').innerHTML=S.kk.filter(k=>(k.nama+k.no).toLowerCase().includes(c)).map(k=>`<tr><td>${k.no}</td><td><b>${esc(k.nama)}</b></td><td>${k.anggota} orang</td><td><span class="pill ${k.status==='Tetap'?'ok':'w'}">${k.status}</span></td><td>${S.role==='warga'?'<span style="color:var(--mut)">disembunyikan</span>':k.hp}</td></tr>`).join('')};$('#cw').oninput=tw;tw()}
+ if(S.page==='surat'){suratIsi();$('#sk')&&($('#sk').onchange=suratIsi);$('#sp')&&($('#sp').onchange=suratIsi)}
+ if($('#fk'))$('#fk').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);S.kas.push({id:Date.now(),tgl:f.get('tgl'),ket:f.get('ket'),jenis:f.get('jenis'),nominal:+f.get('nominal'),kat:f.get('jenis')==='masuk'?'Lainnya':'Operasional'});save();render();toast('Transaksi tersimpan')};
+ if($('#csv'))$('#csv').onclick=()=>{const rows=[['Tanggal','Keterangan','Jenis','Nominal'],...S.kas.map(k=>[k.tgl,k.ket,k.jenis,k.nominal]),[],['Saldo',saldo()]];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>`"${v}"`).join(';')).join('\n')],{type:'text/csv'}));a.download='kas-rt.csv';a.click()};
+ if($('#annAdd'))$('#annAdd').onclick=()=>{const j=prompt('Judul pengumuman:');if(!j)return;S.ann.unshift({tgl:new Date().toISOString(),judul:j,isi:prompt('Isi pengumuman:')||''});save();render();toast('Pengumuman terkirim ke warga')}}
+document.addEventListener('click',e=>{const h=e.target.closest('[data-hapus]');if(h&&confirm('Hapus transaksi ini?')){S.kas=S.kas.filter(k=>k.id!=h.dataset.hapus);save();render()}
+ const u=e.target.closest('[data-iu]');if(u&&!u.disabled){const[i,j]=u.dataset.iu.split('-').map(Number),k=S.kk[i],id='iu-'+k.no+'-'+j;k.lunas[j]=k.lunas[j]?0:1;
+  if(k.lunas[j])S.kas.push({id,tgl:new Date().toISOString().slice(0,10),ket:`Iuran ${C.bulan[j]} · ${k.no} ${k.nama}`,jenis:'masuk',nominal:C.iuran,kat:'Iuran'});else S.kas=S.kas.filter(x=>x.id!==id);save();render();toast(k.lunas[j]?'Iuran tercatat & masuk kas':'Iuran dibatalkan')}});
+document.addEventListener('change',e=>{const t=e.target.closest('[data-tg]');if(t){const[i,j]=t.dataset.tg.split('-').map(Number);S.keg[i].tugas[j][1]=t.checked;save();render()}});
+addEventListener('afterprint',()=>{if(S.page==='surat'){S.noSurat++;save()}});
+render();
+</script>
+<script src="../banner.js"></script>
+</body>
+</html>
