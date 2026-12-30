@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu Digital QR · Demo Stars Solution</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="config.js"></script>
+<style>
+:root{--c:#B5562E;--bg:#F7F2EA;--card:#fff;--ink:#2A1E17;--mut:#7B6A5E;--line:#EADFD2}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E1D5;color:var(--ink);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;padding-bottom:110px;box-shadow:0 0 60px #0001}
+.cover{position:relative;padding:26px 20px 70px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#ffffff33,transparent 55%),linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 50%,#2A1E17));overflow:hidden}
+.cover::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:30px solid #ffffff14}
+.cover .meja{display:inline-flex;align-items:center;gap:6px;background:#ffffff26;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700;backdrop-filter:blur(6px)}
+.cover h1{font-size:32px;letter-spacing:-.03em;margin-top:14px}
+.cover p{opacity:.88;font-size:14px}
+.info{margin:-46px 16px 0;position:relative;z-index:2;background:var(--card);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 12px 30px -16px #2A1E1755;font-size:13px}
+.info b{display:block;font-size:14px}.info span{color:var(--mut)}
+.open{color:#2E8B57!important;font-weight:700}
+.search{margin:16px 16px 0;position:relative}
+.search input{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px 12px 40px}
+.search::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.6}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:99px;padding:9px 14px;background:var(--card);font-weight:700;font-size:14px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
+.cat{padding:6px 16px 4px;scroll-margin-top:64px}
+.cat h2{font-size:19px;letter-spacing:-.02em;margin:12px 0 10px;display:flex;align-items:center;gap:8px}
+.item{display:grid;grid-template-columns:78px 1fr;gap:14px;background:var(--card);border-radius:18px;padding:12px;margin-bottom:10px;align-items:center}
+.pic{width:78px;height:78px;border-radius:14px;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--c) 18%,#F7EFE4))}
+.item h3{font-size:15.5px;letter-spacing:-.01em}
+.item p{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.lb{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c)}
+.lb.Pedas{background:#FDE3DE;color:#C2412D}.lb.Baru{background:#E2F2E8;color:#2E8B57}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:800;font-size:16px}
+.add{border:0;background:var(--c);color:#fff;border-radius:10px;padding:7px 14px;font-weight:800;cursor:pointer}
+.qty{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:3px}
+.qty button{width:30px;height:30px;border:0;border-radius:8px;background:var(--card);font-weight:800;font-size:16px;cursor:pointer}
+.qty b{min-width:16px;text-align:center}
+.bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);width:min(448px,calc(100% - 32px));background:var(--ink);color:#fff;border-radius:18px;padding:12px 12px 12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .3s;z-index:10;box-shadow:0 16px 40px -12px #0008}
+.bar.on{transform:translate(-50%,0)}
+.bar small{display:block;opacity:.7;font-size:12px}.bar b{font-size:17px}
+.bar button{border:0;background:var(--c);color:#fff;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:30;background:#0007;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sh{width:min(480px,100%);max-height:90vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 18px 26px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sh h2{font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.sh h2 button{border:0;background:var(--card);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tot{display:grid;gap:4px;margin:12px 0;font-size:14px}.tot div{display:flex;justify-content:space-between}.tot .g{font-size:18px;font-weight:800}
+.sh label{display:grid;gap:5px;font-size:13px;font-weight:700;margin-top:10px}
+.sh input,.sh textarea{border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--card)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.seg button{border:0;border-radius:12px;padding:11px;font-weight:700;background:var(--card);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg button.on{background:var(--ink);color:#fff;box-shadow:none}
+.send{width:100%;margin-top:16px;border:0;border-radius:14px;padding:15px;background:#25D366;color:#073B1E;font-weight:800;font-size:16px;cursor:pointer}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}
+/* halaman cetak QR */
+.adm{max-width:1000px;margin:0 auto;padding:30px 20px;background:#fff;min-height:100vh}
+.adm h1{font-size:26px}.adm p{color:var(--mut)}
+.qrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px}
+.qc{border:2px dashed var(--line);border-radius:16px;padding:16px;text-align:center;break-inside:avoid}
+.qc svg{width:150px;height:150px}.qc b{display:block;font-size:22px;margin-top:4px}.qc small{color:var(--mut)}
+.adm .tb{display:flex;gap:8px;margin-top:14px}.adm .tb button,.adm .tb a{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;font-size:14px}
+@media print{.adm .tb,#ss-demo{display:none!important}.adm{padding:0}}
+</style>
+</head>
+<body data-banner="atas">
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const M=window.MENU,$=s=>document.querySelector(s),rp=n=>'Rp'+n.toLocaleString('id-ID');
+const q=new URLSearchParams(location.search),meja=q.get('meja');
+document.documentElement.style.setProperty('--c',M.warna);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+if(q.has('admin')){ /* ---------- halaman cetak QR meja ---------- */
+  const base=location.href.split('?')[0];
+  $('#root').innerHTML=`<div class="adm"><h1>QR meja · ${esc(M.nama)}</h1><p>Cetak lalu tempel di tiap meja. Pembeli scan, menu terbuka, nomor meja otomatis terisi.</p>
+  <div class="tb"><button onclick="print()">🖨 Cetak</button><a href="${base}">← Lihat menu</a></div>
+  <div class="qrs">${Array.from({length:M.jumlahMeja},(_,i)=>{const n=String(i+1).padStart(2,'0'),u=`${base}?meja=${n}`,qr=qrcode(0,'M');qr.addData(u);qr.make();
+   return`<div class="qc">${qr.createSvgTag({cellSize:4,margin:2,scalable:true})}<b>Meja ${n}</b><small>Scan untuk lihat menu & pesan</small></div>`}).join('')}</div></div>`;
+} else { /* ---------- halaman menu ---------- */
+  const all=M.kategori.flatMap((k,ki)=>k.menu.map((m,mi)=>({...m,id:ki+'-'+mi,kat:k.nama})));
+  const cart={};let mode=meja?'dine':'take';
+  const jamBuka=()=>{const[a,b]=M.jam.split('–').map(s=>s.trim().replace('.',':')),n=new Date(),hm=n.getHours()*60+n.getMinutes(),t=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};return hm>=t(a)&&hm<t(b)};
+  $('#root').innerHTML=`<div class="app">
+  <div class="cover"><span class="meja">${meja?'🪑 Meja '+esc(meja):'🛍 Pesan untuk dibawa pulang'}</span><h1>${esc(M.nama)}</h1><p>${esc(M.tagline)}</p></div>
+  <div class="info"><div><b class="${jamBuka()?'open':''}">${jamBuka()?'● Buka sekarang':'Sedang tutup'}</b><span>${esc(M.jam)}</span></div><div><b>📍 Lokasi</b><span>${esc(M.alamat)}</span></div></div>
+  <div class="search"><input id="cari" placeholder="Cari menu…" aria-label="Cari menu"></div>
+  <nav class="tabs" id="tabs">${M.kategori.map((k,i)=>`<button data-t="${i}" class="${i?'':'on'}">${k.ikon} ${esc(k.nama)}</button>`).join('')}</nav>
+  <div id="list"></div>
+  <div class="bar" id="bar"><div><small id="bn"></small><b id="bt"></b></div><button id="lihat">Lihat pesanan →</button></div>
+  <div class="sheet" id="sheet"><div class="sh" id="sh"></div></div></div>`;
+
+  function itemHTML(m){const n=cart[m.id]||0;return`<div class="item"><div class="pic">${m.ikon}</div><div><h3>${esc(m.nama)}${m.label?`<span class="lb ${m.label}">${esc(m.label)}</span>`:''}</h3><p>${esc(m.ket||'')}</p>
+   <div class="row"><span class="price">${rp(m.harga)}</span>${n?`<div class="qty"><button data-m="${m.id}" data-d="-1" aria-label="Kurangi">−</button><b>${n}</b><button data-m="${m.id}" data-d="1" aria-label="Tambah">+</button></div>`:`<button class="add" data-m="${m.id}" data-d="1">+ Tambah</button>`}</div></div></div>`}
+  function daftar(){const c=$('#cari').value.trim().toLowerCase();
+   if(c){const h=all.filter(m=>(m.nama+' '+(m.ket||'')).toLowerCase().includes(c));$('#list').innerHTML=`<div class="cat"><h2>Hasil pencarian</h2>${h.map(itemHTML).join('')||'<div class="empty">Menu tidak ditemukan</div>'}</div>`;return}
+   $('#list').innerHTML=M.kategori.map((k,i)=>`<section class="cat" id="k${i}"><h2>${k.ikon} ${esc(k.nama)}</h2>${all.filter(m=>m.kat===k.nama).map(itemHTML).join('')}</section>`).join('')}
+  const hitung=()=>{const items=all.filter(m=>cart[m.id]),sub=items.reduce((s,m)=>s+m.harga*cart[m.id],0),pj=Math.round(sub*M.pajak/100);return{items,sub,pj,tot:sub+pj,n:items.reduce((s,m)=>s+cart[m.id],0)}};
+  function bar(){const h=hitung();$('#bar').classList.toggle('on',h.n>0);$('#bn').textContent=h.n+' item'+(meja?' · Meja '+meja:'');$('#bt').textContent=rp(h.tot)}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){const id=b.dataset.m;cart[id]=Math.max(0,(cart[id]||0)+ +b.dataset.d);if(!cart[id])delete cart[id];
+    const box=b.closest('.item');if(box){const m=all.find(x=>x.id===id);box.outerHTML=itemHTML(m)}else{daftar();amati()}if($('#sheet').classList.contains('on'))sheet();bar();return}
+   const t=e.target.closest('[data-t]');if(t){$('#cari').value='';daftar();document.getElementById('k'+t.dataset.t).scrollIntoView({behavior:'smooth'})}});
+  $('#cari').oninput=daftar;
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const i=en.target.id.slice(1);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===i))}}),{rootMargin:'-40% 0px -55% 0px'});
+  const amati=()=>document.querySelectorAll('.cat[id]').forEach(s=>io.observe(s));
+  function sheet(){const h=hitung();if(!h.n){$('#sheet').classList.remove('on');return}
+   $('#sh').innerHTML=`<h2>Pesananmu <button id="tutup" aria-label="Tutup">×</button></h2>
+   ${h.items.map(m=>`<div class="li"><span>${m.ikon} ${esc(m.nama)}</span><div class="qty"><button data-m="${m.id}" data-d="-1">−</button><b>${cart[m.id]}</b><button data-m="${m.id}" data-d="1">+</button></div></div>`).join('')}
+   <div class="tot"><div><span>Subtotal</span><span>${rp(h.sub)}</span></div>${M.pajak?`<div><span>Pajak ${M.pajak}%</span><span>${rp(h.pj)}</span></div>`:''}<div class="g"><span>Total</span><span>${rp(h.tot)}</span></div></div>
+   <div class="seg"><button data-mode="dine" class="${mode==='dine'?'on':''}">🪑 Makan di sini</button><button data-mode="take" class="${mode==='take'?'on':''}">🛍 Bawa pulang</button></div>
+   <label>Nama<input id="nm" placeholder="Nama pemesan" value="${esc(localStorage.getItem('ss-menu-nama')||'')}"></label>
+   ${mode==='dine'?`<label>Nomor meja<input id="mj" value="${esc(meja||'')}" placeholder="Contoh: 07" inputmode="numeric"></label>`:''}
+   <label>Catatan<textarea id="ct" rows="2" placeholder="Contoh: es dipisah, level pedas 2"></textarea></label>
+   <button class="send" id="kirim">Kirim pesanan via WhatsApp</button>`;
+   $('#tutup').onclick=()=>$('#sheet').classList.remove('on');
+   $('#sh').querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;sheet()});
+   $('#kirim').onclick=()=>{const nm=$('#nm').value.trim();if(!nm){$('#nm').focus();$('#nm').style.borderColor='#C2412D';return}localStorage.setItem('ss-menu-nama',nm);
+    const t=[`*Pesanan baru · ${M.nama}*`,`Nama: ${nm}`,mode==='dine'?`Meja: ${$('#mj').value||'-'}`:'Bawa pulang','',...h.items.map(m=>`${cart[m.id]}x ${m.nama} = ${rp(m.harga*cart[m.id])}`),'',`Subtotal: ${rp(h.sub)}`,M.pajak?`Pajak ${M.pajak}%: ${rp(h.pj)}`:'',`*Total: ${rp(h.tot)}*`,$('#ct').value?`\nCatatan: ${$('#ct').value}`:''].filter(x=>x!=='').join('\n');
+    open(`https://wa.me/${M.wa}?text=${encodeURIComponent(t)}`,'_blank','noopener')};
+   $('#sheet').classList.add('on')}
+  $('#lihat').onclick=sheet;$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+  daftar();amati();$('#cari').addEventListener('input',()=>{if(!$('#cari').value)amati()});
+}
+</script>
+<script src="../banner.js"></script>
+</body>
+</html>
