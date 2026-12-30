@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria · Demo Stars Solution</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="config.js"></script>
+<style>
+:root{--bg:#F7F2EF;--sf:#fff;--soft:#FBF8F6;--ink:#1D1A1B;--mut:#7A7276;--line:#ECE3DF;--rose:#D27F8C;--rose2:#C46C7A;--roseS:#F7E4E6;--lil:#8B6FD0;--lilS:#EFE8FB}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:500 14.5px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;padding:24px;
+ background:radial-gradient(60% 60% at 15% 20%,#F7E4E6,transparent 70%),radial-gradient(50% 60% at 90% 80%,#EFE8FB,transparent 70%),#F3ECE8}
+h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}
+.side{max-width:330px;justify-self:end}.side.r{justify-self:start}
+.side .k{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--lil);text-transform:uppercase}
+.side h1{font-size:44px;letter-spacing:-.04em;line-height:1;margin:8px 0}
+.side h1 span{background:linear-gradient(90deg,var(--rose),var(--lil));-webkit-background-clip:text;background-clip:text;color:transparent}
+.side p{color:var(--mut)}
+.feat{display:grid;gap:10px}.feat div{background:#ffffffb0;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;backdrop-filter:blur(6px)}
+.feat b{display:block;font-size:14px}.feat small{color:var(--mut);font-size:12.5px}.feat i{font-style:normal;font-size:22px}
+.phone{width:390px;height:min(820px,calc(100vh - 48px));border-radius:46px;background:#111;padding:11px;box-shadow:0 40px 80px -30px #5a3a4a88,0 0 0 2px #2a2a2a}
+.scr{width:100%;height:100%;border-radius:36px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:12.5px;font-weight:700}
+.pg{flex:1;overflow-y:auto;padding:8px 18px 20px;display:none;scrollbar-width:none}.pg.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--sf);border-top:1px solid var(--line);padding:8px 6px 16px}
+.nav button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--mut);cursor:pointer;padding:4px}
+.nav button i{font-style:normal;font-size:19px;width:44px;height:30px;display:grid;place-items:center;border-radius:99px;transition:.2s}
+.nav button.on{color:var(--rose2)}.nav button.on i{background:var(--roseS)}
+.hi{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.hi h2{font-size:22px;letter-spacing:-.02em}.hi p{color:var(--mut);font-size:13px}
+.av{width:58px;height:58px;flex:none;border-radius:50%;background:linear-gradient(140deg,var(--rose),var(--lil));display:grid;place-items:center;position:relative;animation:napas 3.5s ease-in-out infinite}
+@keyframes napas{50%{transform:translateY(-3px)}}
+.av svg{width:46px;height:46px}
+.card{background:var(--sf);border-radius:22px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.card h3{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.card h3 small{color:var(--mut);font-weight:600}
+.pray{background:linear-gradient(135deg,var(--rose),var(--lil));color:#fff;border:0}
+.pray .nx{font-size:30px;font-weight:800;letter-spacing:-.03em}.pray p{opacity:.9;font-size:13px}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px;text-align:center;font-size:11.5px}
+.times div{background:#ffffff26;border-radius:12px;padding:6px 2px}.times div.now{background:#fff;color:var(--rose2)}
+.times b{display:block;font-size:13px}
+.rm{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.rm:last-child{border:0}
+.rm input{width:20px;height:20px;accent-color:var(--rose2)}.rm b{font-size:12px;color:var(--lil);min-width:40px}.rm span{flex:1}.rm.done span{text-decoration:line-through;color:var(--mut)}
+.chat{display:grid;gap:8px;max-height:190px;overflow-y:auto;margin-bottom:8px}
+.bub{padding:9px 12px;border-radius:16px;font-size:13.5px;max-width:85%}
+.bub.a{background:var(--lilS);border-bottom-left-radius:4px}.bub.u{background:var(--rose2);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.inp{display:flex;gap:6px}.inp input{flex:1;border:1.5px solid var(--line);border-radius:99px;padding:9px 14px;background:var(--soft)}
+.inp button,.pbtn{border:0;border-radius:99px;padding:9px 14px;background:var(--rose2);color:#fff;font-weight:700;cursor:pointer}
+.sug{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.sug button{border:0;border-radius:99px;padding:5px 10px;background:var(--soft);font-size:12px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.memo{border-radius:20px;color:#fff;padding:16px;position:relative;overflow:hidden;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end}
+.memo .e{position:absolute;right:12px;top:6px;font-size:52px;opacity:.9}
+.memo b{font-size:16px}.memo small{opacity:.9}
+.alb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.alb .memo{min-height:150px;cursor:pointer}.alb .memo .e{font-size:40px}
+.fv{position:absolute;left:12px;top:10px;font-size:16px;cursor:pointer;background:#0002;border-radius:99px;width:30px;height:30px;display:grid;place-items:center;border:0;color:#fff}
+.seg{display:flex;gap:6px;margin-bottom:12px}.seg button{border:0;border-radius:99px;padding:7px 13px;font-weight:700;background:var(--sf);cursor:pointer;font-size:13px;box-shadow:inset 0 0 0 1px var(--line)}.seg button.on{background:var(--ink);color:#fff;box-shadow:none}
+.chart{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:6px}
+.chart div{flex:1;display:grid;justify-items:center;gap:4px;font-size:11px;color:var(--mut)}
+.chart i{width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--lil),var(--rose))}
+.tb .top{display:flex;align-items:center;gap:10px}.tb .ic{font-size:26px;width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--lil));border-radius:99px;transition:width .6s}
+.tb .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.tb .bs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.tb .bs span{font-size:12px;background:var(--lilS);padding:3px 9px;border-radius:99px}
+.tb .add{display:flex;gap:6px;margin-top:10px}.tb .add button{border:0;border-radius:10px;padding:7px 10px;background:var(--soft);font-weight:700;cursor:pointer;font-size:12.5px;box-shadow:inset 0 0 0 1px var(--line)}
+.sky{background:radial-gradient(120% 90% at 50% 0%,#3a2f6b,#16122b);border-radius:22px;padding:14px;color:#fff;margin-bottom:12px;text-align:center}
+.sky svg{width:100%;height:170px}.sky b{font-size:18px}.sky p{opacity:.75;font-size:12.5px}
+.ms{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--sf);border-radius:16px;margin-bottom:8px;border:1px solid var(--line);cursor:pointer}
+.ms .c{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none}
+.ms.done .c{background:var(--lil);border-color:var(--lil);color:#fff}.ms.done span{color:var(--mut);text-decoration:line-through}
+.ms span{flex:1}.ms em{font-style:normal;font-size:12.5px;color:#C99A1E;font-weight:700}
+.toast{position:absolute;top:44px;left:50%;transform:translate(-50%,-90px);background:var(--ink);color:#fff;padding:9px 14px;border-radius:99px;font-size:13px;transition:.3s;z-index:9;white-space:nowrap}.toast.on{transform:translate(-50%,0)}
+@media(max-width:1100px){body{grid-template-columns:1fr;padding:0;gap:0}.side{display:none}.phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}.scr{border-radius:0}}
+</style>
+</head>
+<body data-banner="kiri">
+<div class="side"><div class="k">Demo aplikasi</div><h1><span>Memoria</span></h1><p>Asisten harian pribadi yang menyimpan kenangan, mengingatkan jadwal, dan membantu menabung, baik sendiri maupun bersama pasangan.</p></div>
+<div class="phone"><div class="scr">
+ <div class="sb"><span id="jam"></span><span>📶 🔋</span></div>
+ <div class="toast" id="toast"></div>
+ <section class="pg on" data-p="home"></section>
+ <section class="pg" data-p="album"></section>
+ <section class="pg" data-p="harian"></section>
+ <section class="pg" data-p="tabungan"></section>
+ <section class="pg" data-p="misi"></section>
+ <nav class="nav" id="nav"></nav>
+</div></div>
+<div class="side r"><div class="feat">
+ <div><i>🫶</i><span><b>Asisten pribadi</b><small>Avatar yang menyapa, mengingatkan, dan diajak ngobrol</small></span></div>
+ <div><i>📸</i><span><b>Album kenangan</b><small>Foto, cerita, dan "hari ini tahun lalu"</small></span></div>
+ <div><i>🕌</i><span><b>Jadwal salat & pengingat</b><small>Notifikasi adzan dan daftar tugas harian</small></span></div>
+ <div><i>💰</i><span><b>Tabungan bersama</b><small>Target berdua, kontribusi masing-masing tercatat</small></span></div>
+ <div><i>✨</i><span><b>Misi & rasi bintang</b><small>Kebiasaan baik dikumpulkan jadi bintang</small></span></div>
+ <div><i>📱</i><span><b>Aplikasi Android</b><small>Versi lengkap berjalan di HP, bisa dibuat custom</small></span></div>
+</div></div>
+
+<script>
+const M=window.MEMORIA,$=s=>document.querySelector(s),KEY='ss-memoria-v1',rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S={rem:M.pengingat,album:M.album,tab:M.tabungan,misi:M.misi.map(()=>false),chat:[{a:1,t:`Halo ${M.pengguna}! Aku ${M.asisten}. Mau kuingatkan sesuatu hari ini? 😊`}]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000)}
+const AV=`<svg viewBox="0 0 46 46"><circle cx="23" cy="25" r="15" fill="#FCE3D6"/><path d="M8 24c0-10 7-16 15-16s15 6 15 16c-3-5-8-8-15-8S11 19 8 24Z" fill="#3B2A4A"/><circle cx="18" cy="26" r="2" fill="#3B2A4A"/><circle cx="28" cy="26" r="2" fill="#3B2A4A"/><circle cx="15" cy="30" r="2.4" fill="#F5A3B0" opacity=".7"/><circle cx="31" cy="30" r="2.4" fill="#F5A3B0" opacity=".7"/><path d="M20 32q3 3 6 0" stroke="#3B2A4A" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+const NAV=[['home','🏠','Beranda'],['album','📸','Album'],['harian','🗓','Harian'],['tabungan','💰','Tabungan'],['misi','✨','Misi']];
+$('#nav').innerHTML=NAV.map(([k,i,l],n)=>`<button data-go="${k}" class="${n?'':'on'}"><i>${i}</i>${l}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)buka(b.dataset.go)};
+function buka(k){document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.dataset.p===k));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===k));R[k]()}
+const jamNow=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()},menit=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+function sholatNext(){const e=Object.entries(M.sholat),n=jamNow();let nx=e.find(([,t])=>menit(t)>n)||e[0];let sisa=menit(nx[1])-n;if(sisa<0)sisa+=1440;return{nama:nx[0],jam:nx[1],sisa}}
+const R={
+ home(){const s=sholatNext(),h=new Date().getHours(),sapa=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam',hari=new Date(),lalu=S.album.find(a=>a.tanggal.slice(5)===hari.toISOString().slice(5,10))||S.album[4];
+  $('[data-p=home]').innerHTML=`<div class="hi"><div class="av">${AV}</div><div><h2>${sapa}, ${esc(M.pengguna)}!</h2><p>${hari.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})} · ${esc(M.kota)}</p></div></div>
+  <div class="card pray"><p>Menuju ${s.nama}</p><div class="nx">${Math.floor(s.sisa/60)} jam ${s.sisa%60} menit</div><div class="times">${Object.entries(M.sholat).map(([n,t])=>`<div class="${n===s.nama?'now':''}"><b>${t}</b>${n}</div>`).join('')}</div></div>
+  <div class="card"><h3>Ngobrol dengan ${esc(M.asisten)} <small>asisten</small></h3><div class="chat" id="chat">${S.chat.map(c=>`<div class="bub ${c.a?'a':'u'}">${esc(c.t)}</div>`).join('')}</div>
+   <form class="inp" id="fc"><input id="ci" placeholder="Contoh: ingatkan minum jam 15:00" autocomplete="off"><button>Kirim</button></form>
+   <div class="sug">${['Jadwal hari ini','Ingatkan olahraga jam 17:00','Berapa tabunganku?','Semangatin aku dong'].map(t=>`<button data-s="${t}">${t}</button>`).join('')}</div></div>
+  <div class="card"><h3>Pengingat hari ini <small>${S.rem.filter(r=>r.selesai).length}/${S.rem.length} selesai</small></h3>${remHTML()}</div>
+  <h3 style="font-size:14px;margin:6px 0 8px">💭 Kenangan yang lalu</h3><div class="memo" style="background:linear-gradient(140deg,${lalu.warna[0]},${lalu.warna[1]})"><span class="e">${lalu.ikon}</span><small>${new Date(lalu.tanggal).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</small><b>${esc(lalu.judul)}</b><small>${esc(lalu.ket)}</small></div>`;
+  const ch=$('#chat');ch.scrollTop=ch.scrollHeight;
+  $('#fc').onsubmit=e=>{e.preventDefault();const t=$('#ci').value.trim();if(t)ngobrol(t)};
+  $('[data-p=home]').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>ngobrol(b.dataset.s));ikatRem()},
+ album(){let f=R._f||'semua';const L=S.album.filter(a=>f==='semua'||a.fav).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+  $('[data-p=album]').innerHTML=`<div class="hi"><div><h2>Album kenangan</h2><p>${S.album.length} kenangan tersimpan</p></div></div>
+  <div class="seg"><button data-f="semua" class="${f==='semua'?'on':''}">Semua</button><button data-f="fav" class="${f==='fav'?'on':''}">❤️ Favorit</button><button id="tambahM" style="margin-left:auto">＋ Tambah</button></div>
+  <div class="alb">${L.map(a=>`<div class="memo" style="background:linear-gradient(140deg,${a.warna[0]},${a.warna[1]})"><button class="fv" data-fav="${S.album.indexOf(a)}" aria-label="Favorit">${a.fav?'❤️':'🤍'}</button><span class="e">${a.ikon}</span><small>${new Date(a.tanggal).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</small><b>${esc(a.judul)}</b><small>${esc(a.ket)}</small></div>`).join('')}</div>`;
+  const pg=$('[data-p=album]');pg.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{R._f=b.dataset.f;R.album()});
+  pg.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const a=S.album[b.dataset.fav];a.fav=!a.fav;save();R.album()});
+  $('#tambahM').onclick=()=>{const j=prompt('Judul kenangan:');if(!j)return;const k=prompt('Ceritakan singkat:')||'';const W=[['#F6A57E','#C46C7A'],['#8B6FD0','#4A3A8A'],['#7FB6D0','#3D6E8C'],['#7BB86B','#2F5D47']];
+   S.album.push({judul:j,ket:k,tanggal:new Date().toISOString().slice(0,10),ikon:'💫',warna:W[S.album.length%4]});save();R.album();toast('Kenangan tersimpan 💫')}},
+ harian(){const mx=Math.max(...M.layar),hr=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+  $('[data-p=harian]').innerHTML=`<div class="hi"><div><h2>Harian</h2><p>Jadwal, pengingat, dan waktu layar</p></div></div>
+  <div class="card"><h3>Jadwal salat · ${esc(M.kota)}</h3>${Object.entries(M.sholat).map(([n,t])=>`<div class="rm"><b>${t}</b><span>${n}</span><span style="flex:none">🔔</span></div>`).join('')}</div>
+  <div class="card"><h3>Pengingat <small>ketuk untuk centang</small></h3>${remHTML()}<form class="inp" id="fr" style="margin-top:10px"><input id="rj" type="time" value="20:00" style="flex:none;width:110px"><input id="rt" placeholder="Tambah pengingat"><button>＋</button></form></div>
+  <div class="card"><h3>Waktu layar 7 hari <small>rata-rata ${(M.layar.reduce((a,b)=>a+b)/7).toFixed(1).replace('.',',')} jam</small></h3><div class="chart">${M.layar.map((v,i)=>`<div><span>${String(v).replace('.',',')}</span><i style="height:${v/mx*78}px"></i>${hr[i]}</div>`).join('')}</div></div>`;
+  $('#fr').onsubmit=e=>{e.preventDefault();const t=$('#rt').value.trim();if(!t)return;S.rem.push({jam:$('#rj').value,teks:t,selesai:false});S.rem.sort((a,b)=>a.jam.localeCompare(b.jam));save();R.harian();toast('Pengingat ditambahkan ⏰')};ikatRem()},
+ tabungan(){const tot=S.tab.reduce((s,t)=>s+t.terkumpul,0);
+  $('[data-p=tabungan]').innerHTML=`<div class="hi"><div><h2>Tabungan</h2><p>Total terkumpul <b style="color:var(--rose2)">${rp(tot)}</b></p></div></div>
+  ${S.tab.map((t,i)=>{const p=Math.min(100,t.terkumpul/t.target*100);return`<div class="card tb"><div class="top"><span class="ic">${t.ikon}</span><div style="flex:1"><b>${esc(t.nama)}</b><br><small style="color:var(--mut)">${t.bersama?`Bersama ${esc(M.pasangan)} 💞`:'Tabungan sendiri'}</small></div><b style="color:var(--lil)">${Math.round(p)}%</b></div>
+   <div class="prog"><i style="width:${p}%"></i></div><div class="meta"><span>${rp(t.terkumpul)}</span><span>target ${rp(t.target)}</span></div>
+   ${t.bersama?`<div class="bs">${Object.entries(t.porsi).map(([n,v])=>`<span>${esc(n)}: ${rp(v)}</span>`).join('')}</div>`:''}
+   <div class="add">${[50000,100000,250000].map(v=>`<button data-t="${i}" data-v="${v}">＋${v/1000}rb</button>`).join('')}</div></div>`}).join('')}`;
+  $('[data-p=tabungan]').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=S.tab[b.dataset.t],v=+b.dataset.v;t.terkumpul+=v;if(t.bersama)t.porsi[M.pengguna]+=v;save();R.tabungan();toast(t.terkumpul>=t.target?'🎉 Target tercapai!':'Tersimpan +'+rp(v))})},
+ misi(){const n=S.misi.filter(Boolean).length,bin=M.misi.reduce((s,m,i)=>s+(S.misi[i]?m.bintang:0),0),total=M.misi.reduce((s,m)=>s+m.bintang,0);
+  const P=[[40,120],[90,60],[150,95],[210,40],[270,85],[320,30]],on=Math.min(P.length,n+1);
+  $('[data-p=misi]').innerHTML=`<div class="hi"><div><h2>Misi hari ini</h2><p>Kumpulkan bintang, lengkapi rasi</p></div></div>
+  <div class="sky"><svg viewBox="0 0 360 160">${Array.from({length:40},(_,i)=>`<circle cx="${(i*83)%360}" cy="${(i*47)%160}" r="${i%4?0.8:1.4}" fill="#fff" opacity="${.25+(i%3)*.2}"/>`).join('')}
+   <polyline points="${P.slice(0,on).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#F2C14E" stroke-width="2" opacity=".8"/>
+   ${P.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i<on?7:4}" fill="${i<on?'#F2C14E':'#ffffff55'}"${i<on?' style="filter:drop-shadow(0 0 6px #F2C14E)"':''}/>`).join('')}</svg>
+   <b>⭐ ${bin} / ${total} bintang</b><p>${n===M.misi.length?'Rasi hari ini lengkap! Kamu hebat 🌟':`${M.misi.length-n} misi lagi untuk melengkapi rasi`}</p></div>
+  ${M.misi.map((m,i)=>`<div class="ms${S.misi[i]?' done':''}" data-m="${i}"><span class="c">${S.misi[i]?'✓':''}</span><span>${esc(m.teks)}</span><em>+${m.bintang}⭐</em></div>`).join('')}
+  <button class="pbtn" id="ulang" style="background:var(--soft);color:var(--mut);margin-top:6px;box-shadow:inset 0 0 0 1px var(--line)">↺ Ulang demo</button>`;
+  $('[data-p=misi]').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;S.misi[i]=!S.misi[i];save();R.misi();if(S.misi[i])toast(`+${M.misi[i].bintang} bintang ⭐`)});
+  $('#ulang').onclick=()=>{localStorage.removeItem(KEY);location.reload()}}
+};
+function remHTML(){return S.rem.map((r,i)=>`<label class="rm${r.selesai?' done':''}"><input type="checkbox" data-r="${i}"${r.selesai?' checked':''}><b>${r.jam}</b><span>${esc(r.teks)}</span></label>`).join('')}
+function ikatRem(){document.querySelectorAll('[data-r]').forEach(c=>c.onchange=()=>{S.rem[c.dataset.r].selesai=c.checked;save();const pg=document.querySelector('.pg.on').dataset.p;R[pg]();if(c.checked)toast('Mantap, satu beres ✅')})}
+function ngobrol(t){S.chat.push({a:0,t});const l=t.toLowerCase();let j;
+ const m=l.match(/ingatkan\s+(.+?)\s+(?:jam|pukul)\s+(\d{1,2})[.:]?(\d{2})?/);
+ if(m){const jam=m[2].padStart(2,'0')+':'+(m[3]||'00');S.rem.push({jam,teks:m[1].replace(/^aku\s+/,''),selesai:false});S.rem.sort((a,b)=>a.jam.localeCompare(b.jam));j=`Siap! Aku ingatkan "${m[1]}" jam ${jam} ⏰`}
+ else if(/jadwal|hari ini|agenda/.test(l)){const b=S.rem.filter(r=>!r.selesai);j=b.length?'Yang belum: '+b.map(r=>`${r.jam} ${r.teks}`).join(', '):'Semua pengingat hari ini sudah beres 🎉'}
+ else if(/tabung|uang|nabung/.test(l)){j=`Total tabunganmu ${rp(S.tab.reduce((s,x)=>s+x.terkumpul,0))}. Yang paling dekat target: ${S.tab.slice().sort((a,b)=>b.terkumpul/b.target-a.terkumpul/a.target)[0].nama} 💪`}
+ else if(/salat|sholat|adzan/.test(l)){const s=sholatNext();j=`${s.nama} jam ${s.jam}, sekitar ${Math.floor(s.sisa/60)} jam ${s.sisa%60} menit lagi 🕌`}
+ else if(/semangat|capek|lelah|sedih/.test(l))j=`Kamu sudah berusaha keras hari ini, ${M.pengguna}. Istirahat sebentar juga bagian dari berjuang 🤍`;
+ else j='Aku belum paham itu 😅 Coba: "ingatkan minum jam 15:00", "jadwal hari ini", atau "berapa tabunganku?"';
+ S.chat.push({a:1,t:j});S.chat=S.chat.slice(-12);save();R.home()}
+const jam=()=>$('#jam').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});jam();setInterval(jam,30000);
+R.home();
+</script>
+<script src="../banner.js"></script>
+</body>
+</html>

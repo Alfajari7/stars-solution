@@ -8,7 +8,8 @@
     '#ss-demo a{flex:none;background:#F2C14E;color:#17191E;text-decoration:none;font-weight:800;padding:7px 12px;border-radius:999px}' +
     '#ss-demo button{flex:none;background:none;border:0;color:#F2EDE4;opacity:.6;font-size:16px;cursor:pointer;padding:0 4px}' +
     '@media(max-width:520px){#ss-demo span{display:none}}' +
-    'body[data-banner=atas] #ss-demo{bottom:auto;top:12px}';
+    'body[data-banner=atas] #ss-demo{bottom:auto;top:12px}' +
+    'body[data-banner=kiri] #ss-demo{left:16px;transform:none}';
   function pasang() {
     var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
     var d = document.createElement('div'); d.id = 'ss-demo';
