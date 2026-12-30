@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator SPK AHP–VIKOR · Demo Stars Solution</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="config.js"></script>
+<style>
+:root{--c:#6B4BE0;--bg:#F6F5FB;--card:#fff;--ink:#1D1A2E;--mut:#6A6782;--line:#E6E3F2;--ok:#1E9E62;--no:#D6453D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#1D1A2E));color:#fff;padding:34px 0 80px}
+header .k{font-size:12px;font-weight:800;letter-spacing:.14em;opacity:.75;text-transform:uppercase}
+header h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;margin-top:6px}
+header p{opacity:.8;margin-top:4px}
+.steps{display:flex;gap:8px;margin-top:-52px;overflow-x:auto;padding-bottom:4px}
+.steps button{flex:1;min-width:150px;display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:color-mix(in srgb,var(--c) 70%,#120E24);color:#fff;padding:12px 14px;border-radius:14px;text-align:left;box-shadow:inset 0 0 0 1px #ffffff1f}
+.steps button i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffffff33;font-weight:800;flex:none}
+.steps button.on{background:#fff;color:var(--ink);box-shadow:0 10px 30px -12px #0005}
+.steps button.on i{background:var(--c);color:#fff}
+.steps small{display:block;font-size:12px;opacity:.7}
+.panel{display:none;background:var(--card);border-radius:20px;padding:26px;margin-top:16px;box-shadow:0 1px 0 var(--line),0 20px 40px -30px #1D1A2E33}
+.panel.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ph h2{font-size:22px;letter-spacing:-.02em}.ph p{color:var(--mut);font-size:14px;margin-top:2px;max-width:560px}
+.btn{border:0;cursor:pointer;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--c);color:#fff;display:inline-flex;align-items:center;gap:6px}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.s{padding:6px 10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700}
+.scroll{overflow-x:auto}
+input[type=text],input[type=number],select{border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;width:100%;min-width:70px}
+input:focus,select:focus{outline:2px solid color-mix(in srgb,var(--c) 40%,transparent);border-color:var(--c)}
+.x{border:0;background:none;cursor:pointer;color:var(--mut);font-size:18px;padding:4px 8px;border-radius:8px}.x:hover{background:#0001;color:var(--no)}
+.pair{display:grid;grid-template-columns:1fr minmax(180px,1.4fr) 1fr;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pair .l{text-align:right;font-weight:700}.pair .r{font-weight:700}
+.pair .l.w,.pair .r.w{color:var(--c)}
+.pair input{width:100%;accent-color:var(--c)}
+.pair .lab{font-size:12px;color:var(--mut);text-align:center;margin-top:2px}
+.side{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.box{background:var(--bg);border-radius:16px;padding:18px}
+.wbar{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.wbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbar i{height:10px;border-radius:5px;background:var(--c);display:block}
+.wbar b{text-align:right}
+.cr{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:700}
+.cr.ok{background:color-mix(in srgb,var(--ok) 12%,#fff);color:var(--ok)}.cr.no{background:color-mix(in srgb,var(--no) 12%,#fff);color:var(--no)}
+.cr big{font-size:24px;letter-spacing:-.02em}
+.tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em}
+.tag.b{background:color-mix(in srgb,var(--ok) 14%,#fff);color:var(--ok)}.tag.c{background:color-mix(in srgb,var(--no) 14%,#fff);color:var(--no)}
+.win{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#1D1A2E));color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:18px}
+.win .m{font-size:54px;line-height:1}.win h3{font-size:24px;letter-spacing:-.02em}.win p{opacity:.85;font-size:14px}
+.rank{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:36px 1fr 120px 70px;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.rk .n{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:#fff}
+.rk.first .n{background:var(--c);color:#fff}
+.rk .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.rk .bar i{display:block;height:100%;background:var(--c)}
+.rk b{text-align:right}
+details{border:1.5px solid var(--line);border-radius:14px;margin-top:12px;background:#fff}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:20px;line-height:1;color:var(--c)}details[open] summary::after{content:"–"}
+details .in{padding:0 16px 16px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.cond{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cond div{padding:12px 14px;border-radius:12px;background:var(--bg);font-size:14px}
+.cond b{display:block}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:.25s;z-index:50}
+.toast.on{transform:translateX(-50%)}
+@media(max-width:760px){.side,.cond{grid-template-columns:1fr}.pair{grid-template-columns:1fr 1fr;}.pair>div:nth-child(2){grid-column:1/-1;order:3}.pair .l{text-align:left}.pair .r{text-align:right}
+ .rk{grid-template-columns:32px 1fr 60px}.rk .bar{display:none}.panel{padding:18px}.win{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="k">Sistem pendukung keputusan</div><h1 id="judul"></h1><p id="sub"></p></div></header>
+<div class="wrap">
+  <nav class="steps" id="steps"></nav>
+
+  <!-- 1 KRITERIA -->
+  <section class="panel" data-p="0">
+    <div class="ph"><div><h2>Kriteria penilaian</h2><p><b>Benefit</b>: makin besar makin baik (mis. keramaian). <b>Cost</b>: makin kecil makin baik (mis. harga sewa).</p></div>
+      <div class="row"><button class="btn g s" id="muatContoh">↺ Muat contoh</button><button class="btn s" id="tambahK">+ Kriteria</button></div></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Nama kriteria</th><th>Jenis</th><th>Satuan / keterangan</th><th></th></tr></thead><tbody id="tK"></tbody></table></div>
+    <div class="foot"><span class="note">Minimal 2 kriteria, maksimal 10.</span><button class="btn" data-go="1">Lanjut: bandingkan kriteria →</button></div>
+  </section>
+
+  <!-- 2 AHP -->
+  <section class="panel" data-p="1">
+    <div class="ph"><div><h2>Perbandingan berpasangan (AHP)</h2><p>Geser ke arah kriteria yang <b>lebih penting</b>. Di tengah berarti sama penting. Bobot dan rasio konsistensi dihitung langsung.</p></div></div>
+    <div class="side">
+      <div id="pairs"></div>
+      <div><div class="box" style="position:sticky;top:12px"><h3 style="font-size:16px">Bobot kriteria</h3><div id="wList"></div><div id="crBox"></div></div></div>
+    </div>
+    <div class="foot"><button class="btn g" data-go="0">← Kriteria</button><button class="btn" data-go="2">Lanjut: isi alternatif →</button></div>
+  </section>
+
+  <!-- 3 ALTERNATIF -->
+  <section class="panel" data-p="2">
+    <div class="ph"><div><h2>Nilai alternatif</h2><p>Isi nilai tiap alternatif untuk setiap kriteria.</p></div><button class="btn s" id="tambahA">+ Alternatif</button></div>
+    <div class="scroll"><table><thead id="hA"></thead><tbody id="tA"></tbody></table></div>
+    <div class="foot"><button class="btn g" data-go="1">← Bobot</button><button class="btn" data-go="3">Lihat hasil →</button></div>
+  </section>
+
+  <!-- 4 HASIL -->
+  <section class="panel" data-p="3">
+    <div class="ph"><div><h2>Hasil perankingan (VIKOR)</h2><p>Nilai Q paling kecil = alternatif terbaik.</p></div><div class="row"><button class="btn g s" id="csv">⬇ Unduh CSV</button><button class="btn g s" onclick="print()">🖨 Cetak</button></div></div>
+    <div id="hasil"></div>
+    <div class="foot"><button class="btn g" data-go="2">← Ubah nilai</button><span class="note">Parameter v = <b id="vNow"></b> (strategi mayoritas)</span></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const C=window.SPK_CONFIG,KEY='ss-spk-v1',RI=[0,0,0,.58,.9,1.12,1.24,1.32,1.41,1.45,1.49];
+document.documentElement.style.setProperty('--c',C.warna);document.getElementById('judul').textContent=C.judul;document.getElementById('sub').textContent=C.subjudul;
+document.getElementById('vNow').textContent=String(C.v).replace('.',',');
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(x,d=4)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'–';
+let D;
+function contoh(){const e=C.contoh,n=e.kriteria.length,P=[];for(let i=0;i<n;i++){P[i]=[];for(let j=0;j<n;j++)P[i][j]=i===j?1:i<j?e.perbandingan[i][j]:1/e.perbandingan[j][i]}
+ return{k:e.kriteria.map((k,i)=>({...k,sat:(e.satuan||[])[i]||''})),P,a:e.alternatif.map(a=>({nama:a.nama,nilai:[...a.nilai]})),step:0}}
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!D||!D.k)D=contoh();
+const simpan=()=>localStorage.setItem(KEY,JSON.stringify(D));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+
+/* ---------- hitung ---------- */
+function ahp(){const n=D.k.length,P=D.P,col=Array(n).fill(0);for(let j=0;j<n;j++)for(let i=0;i<n;i++)col[j]+=P[i][j];
+ const N=P.map(r=>r.map((v,j)=>v/col[j])),w=N.map(r=>r.reduce((a,b)=>a+b,0)/n);
+ const Aw=P.map(r=>r.reduce((s,v,j)=>s+v*w[j],0)),lam=Aw.reduce((s,v,i)=>s+v/w[i],0)/n,CI=n>2?(lam-n)/(n-1):0,CR=n>2?CI/RI[n]:0;return{col,N,w,lam,CI,CR}}
+function vikor(w){const m=D.a.length,n=D.k.length,X=D.a.map(a=>a.nilai.map(Number));
+ const best=[],worst=[];for(let j=0;j<n;j++){const c=X.map(r=>r[j]);const ben=D.k[j].jenis!=='cost';best[j]=ben?Math.max(...c):Math.min(...c);worst[j]=ben?Math.min(...c):Math.max(...c)}
+ const d=X.map(r=>r.map((v,j)=>best[j]===worst[j]?0:w[j]*(best[j]-v)/(best[j]-worst[j])));
+ const S=d.map(r=>r.reduce((a,b)=>a+b,0)),R=d.map(r=>Math.max(...r));
+ const Sp=Math.min(...S),Sm=Math.max(...S),Rp=Math.min(...R),Rm=Math.max(...R),v=C.v;
+ const Q=S.map((s,i)=>(Sm===Sp?0:v*(s-Sp)/(Sm-Sp))+(Rm===Rp?0:(1-v)*(R[i]-Rp)/(Rm-Rp)));
+ const ord=[...Q.keys()].sort((a,b)=>Q[a]-Q[b]),DQ=m>1?1/(m-1):0;
+ const c1=m>1&&Q[ord[1]]-Q[ord[0]]>=DQ,sOrd=[...S.keys()].sort((a,b)=>S[a]-S[b]),rOrd=[...R.keys()].sort((a,b)=>R[a]-R[b]),c2=sOrd[0]===ord[0]||rOrd[0]===ord[0];
+ return{X,best,worst,d,S,R,Q,ord,DQ,c1,c2}}
+
+/* ---------- tampilan ---------- */
+const STEPS=[['Kriteria','Apa saja yang dinilai'],['Bobot AHP','Seberapa penting'],['Alternatif','Pilihan yang dibandingkan'],['Hasil','Peringkat VIKOR']];
+$('#steps').innerHTML=STEPS.map(([a,b],i)=>`<button data-go="${i}"><i>${i+1}</i><span>${a}<small>${b}</small></span></button>`).join('');
+function go(i){D.step=i;simpan();document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===i));document.querySelectorAll('#steps button').forEach((b,k)=>b.classList.toggle('on',k===i));render(i);scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+
+function rK(){$('#tK').innerHTML=D.k.map((k,i)=>`<tr><td>C${i+1}</td><td><input type="text" value="${esc(k.nama)}" data-k="${i}" data-f="nama"></td>
+ <td><select data-k="${i}" data-f="jenis"><option value="benefit"${k.jenis!=='cost'?' selected':''}>Benefit ↑</option><option value="cost"${k.jenis==='cost'?' selected':''}>Cost ↓</option></select></td>
+ <td><input type="text" value="${esc(k.sat||'')}" data-k="${i}" data-f="sat" placeholder="opsional"></td><td><button class="x" data-hk="${i}" title="Hapus">×</button></td></tr>`).join('')}
+$('#tK').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==null)return;D.k[t.dataset.k][t.dataset.f]=t.value;simpan()});
+$('#tK').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(!b)return;if(D.k.length<=2)return toast('Minimal 2 kriteria');const i=+b.dataset.hk;D.k.splice(i,1);D.P.splice(i,1);D.P.forEach(r=>r.splice(i,1));D.a.forEach(a=>a.nilai.splice(i,1));simpan();rK()});
+$('#tambahK').onclick=()=>{if(D.k.length>=10)return toast('Maksimal 10 kriteria');D.k.push({nama:'Kriteria baru',jenis:'benefit',sat:''});D.P.forEach(r=>r.push(1));D.P.push(Array(D.k.length).fill(1));D.a.forEach(a=>a.nilai.push(0));simpan();rK()};
+$('#muatContoh').onclick=()=>{if(!confirm('Ganti semua data dengan contoh?'))return;D=contoh();simpan();rK();toast('Contoh dimuat')};
+
+const LBL=['Sama penting','Sedikit lebih penting','Sedikit lebih penting','Lebih penting','Lebih penting','Jauh lebih penting','Jauh lebih penting','Mutlak lebih penting','Mutlak lebih penting'];
+const toS=v=>v>=1?Math.round(v)-1:-(Math.round(1/v)-1),toV=s=>s>=0?s+1:1/(1-s);
+function rP(){const n=D.k.length;let h='';for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const s=toS(D.P[i][j]);
+ h+=`<div class="pair"><div class="l${s>0?' w':''}">${esc(D.k[i].nama)}</div><div><input type="range" min="-8" max="8" step="1" value="${-s}" data-i="${i}" data-j="${j}" aria-label="${esc(D.k[i].nama)} dibanding ${esc(D.k[j].nama)}"><div class="lab">${lab(s,i,j)}</div></div><div class="r${s<0?' w':''}">${esc(D.k[j].nama)}</div></div>`}
+ $('#pairs').innerHTML=h;rW()}
+function lab(s,i,j){if(!s)return'Sama penting (1)';const who=s>0?D.k[i].nama:D.k[j].nama;return`${esc(who)} ${LBL[Math.abs(s)].toLowerCase()} (${Math.abs(s)+1})`}
+$('#pairs').addEventListener('input',e=>{const t=e.target,i=+t.dataset.i,j=+t.dataset.j,s=-t.value;D.P[i][j]=toV(s);D.P[j][i]=1/toV(s);simpan();
+ const p=t.closest('.pair');p.querySelector('.lab').innerHTML=lab(s,i,j);p.querySelector('.l').classList.toggle('w',s>0);p.querySelector('.r').classList.toggle('w',s<0);rW()});
+function rW(){const A=ahp(),mx=Math.max(...A.w);$('#wList').innerHTML=D.k.map((k,i)=>`<div class="wbar"><span title="${esc(k.nama)}">${esc(k.nama)}</span><i style="width:${A.w[i]/mx*100}%"></i><b>${(A.w[i]*100).toFixed(1).replace('.',',')}%</b></div>`).join('');
+ const ok=A.CR<=.1;$('#crBox').innerHTML=`<div class="cr ${ok?'ok':'no'}"><big>CR ${fmt(A.CR,3)}</big><span>${ok?'Konsisten ✓ (≤ 0,1)':'Belum konsisten: ubah beberapa perbandingan'}</span></div>`}
+
+function rA(){$('#hA').innerHTML=`<tr><th>Alternatif</th>${D.k.map((k,i)=>`<th title="${esc(k.nama)}">C${i+1} ${esc(k.nama)} <span class="tag ${k.jenis==='cost'?'c':'b'}">${k.jenis==='cost'?'cost':'benefit'}</span></th>`).join('')}<th></th></tr>`;
+ $('#tA').innerHTML=D.a.map((a,i)=>`<tr><td><input type="text" value="${esc(a.nama)}" data-a="${i}" style="min-width:180px"></td>${D.k.map((_,j)=>`<td><input type="number" step="any" value="${a.nilai[j]??0}" data-a="${i}" data-j="${j}"></td>`).join('')}<td><button class="x" data-ha="${i}">×</button></td></tr>`).join('')}
+$('#tA').addEventListener('input',e=>{const t=e.target;if(t.dataset.a==null)return;const a=D.a[t.dataset.a];if(t.dataset.j!=null)a.nilai[t.dataset.j]=t.value===''?0:+t.value;else a.nama=t.value;simpan()});
+$('#tA').addEventListener('click',e=>{const b=e.target.closest('[data-ha]');if(!b)return;if(D.a.length<=2)return toast('Minimal 2 alternatif');D.a.splice(+b.dataset.ha,1);simpan();rA()});
+$('#tambahA').onclick=()=>{D.a.push({nama:'Alternatif '+(D.a.length+1),nilai:D.k.map(()=>0)});simpan();rA()};
+
+function mat(rows,head,d=4){return`<div class="scroll"><table><thead><tr><th></th>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(([n,r])=>`<tr><td><b>${esc(n)}</b></td>${r.map(v=>`<td>${typeof v==='number'?fmt(v,d):v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+let last;
+function rH(){const A=ahp(),V=vikor(A.w),m=D.a.length;last={A,V};const top=D.a[V.ord[0]],kn=D.k.map((_,i)=>'C'+(i+1));
+ const solusi=V.c1&&V.c2?`<b>${esc(top.nama)}</b> adalah solusi kompromi terbaik (kedua syarat VIKOR terpenuhi).`:!V.c2?`Syarat stabilitas belum terpenuhi, jadi <b>${esc(top.nama)}</b> dan <b>${esc(D.a[V.ord[1]].nama)}</b> sama-sama layak.`:`Selisih Q belum cukup besar, jadi beberapa alternatif teratas sama-sama layak dipertimbangkan.`;
+ const qmax=Math.max(...V.Q)||1;
+ $('#hasil').innerHTML=(A.CR>.1?`<div class="cr no" style="margin:0 0 14px">⚠ CR = ${fmt(A.CR,3)} > 0,1. Bobot AHP belum konsisten, sebaiknya perbaiki dulu di langkah 2.</div>`:'')+
+ `<div class="win"><div class="m">🏆</div><div><p>Alternatif terbaik</p><h3>${esc(top.nama)}</h3><p>Q = ${fmt(V.Q[V.ord[0]])} · ${solusi}</p></div></div>
+ <div class="rank">${V.ord.map((i,k)=>`<div class="rk${k?'':' first'}"><span class="n">${k+1}</span><span>${esc(D.a[i].nama)}</span><span class="bar"><i style="width:${(1-V.Q[i]/qmax)*100}%"></i></span><b>${fmt(V.Q[i],3)}</b></div>`).join('')}</div>
+ <div class="cond"><div><b>${V.c1?'✅':'⚠️'} Syarat 1: keunggulan</b>Q(ke-2) − Q(ke-1) = ${fmt(m>1?V.Q[V.ord[1]]-V.Q[V.ord[0]]:0,3)} ${V.c1?'≥':'<'} DQ = ${fmt(V.DQ,3)}</div><div><b>${V.c2?'✅':'⚠️'} Syarat 2: stabilitas</b>${V.c2?'Peringkat 1 juga terbaik menurut S atau R':'Peringkat 1 tidak terbaik menurut S maupun R'}</div></div>
+ <details><summary>Langkah 1 · Matriks perbandingan AHP</summary><div class="in">${mat(D.k.map((k,i)=>[kn[i],D.P[i]]),kn,3)}<p class="note">Jumlah kolom: ${A.col.map(c=>fmt(c,3)).join(' · ')}</p></div></details>
+ <details><summary>Langkah 2 · Normalisasi & bobot</summary><div class="in">${mat(D.k.map((k,i)=>[kn[i]+' '+k.nama,[...A.N[i],`<b>${fmt(A.w[i])}</b>`]]),[...kn,'Bobot'])}<p class="note">λmax = ${fmt(A.lam)} · CI = ${fmt(A.CI)} · RI = ${fmt(RI[D.k.length]||0,2)} · <b>CR = ${fmt(A.CR)}</b></p></div></details>
+ <details><summary>Langkah 3 · Nilai terbaik (f*) dan terburuk (f⁻)</summary><div class="in">${mat([['f*',V.best],['f⁻',V.worst]],kn,2)}</div></details>
+ <details><summary>Langkah 4 · Jarak terbobot, S, R, dan Q</summary><div class="in">${mat(D.a.map((a,i)=>[a.nama,[...V.d[i],`<b>${fmt(V.S[i])}</b>`,`<b>${fmt(V.R[i])}</b>`,`<b>${fmt(V.Q[i])}</b>`]]),[...kn,'S','R','Q'])}
+ <p class="note">S = Σ wⱼ(f*ⱼ − fᵢⱼ)/(f*ⱼ − f⁻ⱼ) · R = maks dari jarak terbobot · Q = v(S − S*)/(S⁻ − S*) + (1 − v)(R − R*)/(R⁻ − R*)</p></div></details>`}
+$('#csv').onclick=()=>{const{A,V}=last;const rows=[['Peringkat','Alternatif','S','R','Q'],...V.ord.map((i,k)=>[k+1,D.a[i].nama,V.S[i],V.R[i],V.Q[i]]),[],['Kriteria','Jenis','Bobot'],...D.k.map((k,i)=>[k.nama,k.jenis,A.w[i]]),[],['CR',A.CR]];
+ const csv=rows.map(r=>r.map(v=>typeof v==='number'?String(v.toFixed(6)).replace('.',','):`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='hasil-spk-ahp-vikor.csv';a.click()};
+
+function render(i){[rK,rP,rA,rH][i]()}
+go(D.step||0);
+</script>
+<script src="../banner.js"></script>
+</body>
+</html>
